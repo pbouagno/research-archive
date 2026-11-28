@@ -1439,7 +1439,8 @@
         "civil-gov-satcom-tenders-rfp-sites",
         "gov-satcom-tenders-rfp-europe-asia",
         "amazon-leo-pdf-spec-links",
-        "leo-satellite-comms-report"
+        "leo-satellite-comms-report",
+        "starlink-coast-guard-business-plan"
       ],
       "short_summary": "24 candidate Starlink premium features for civil and federal government, scored for demand, willingness to pay and feasibility, with a prioritised roadmap. Sections 1–2 are sourced fact; sections 3–5 are analysis."
     },
@@ -1470,9 +1471,38 @@
       "related_projects": [
         "gov-satcom-tenders-rfp-europe-asia",
         "civil-gov-satcom-tenders-rfp-sites",
-        "european-government-departments-and-agencies"
+        "european-government-departments-and-agencies",
+        "starlink-coast-guard-business-plan"
       ],
       "short_summary": "Procurement routes and published contacts for selling satcom to 162 non-US coast guards and maritime security agencies in 150 countries, with 37 indirect channels and 107 tender portals."
+    },
+    {
+      "slug": "starlink-coast-guard-business-plan",
+      "title": "Starlink Coast Guard Business Plan & Go-to-Market",
+      "date": "2026-11-27T21:37",
+      "tags": [
+        "Starlink",
+        "Government",
+        "Business Plan",
+        "LEO Satellite"
+      ],
+      "summary": "A business plan and go-to-market strategy for selling Starlink-based managed connectivity to non-US coast guards and equivalent maritime-security agencies, written as an authorized reseller/integrator (or a team partnering with one). It sizes the market from the prior 162-agency workbook (about 6,904 terminals; TAM of roughly $63.0m a year of recurring revenue plus $31.5m one-time, model assumption), sets a 12-agency wave-1 rollout, and includes an illustrative FY2027–31 financial model. In the base case — a lean vertical inside an existing integrator — revenue reaches $12.7m in FY2031 with break-even EBITDA ($0.13m). Sections on market size, packages and financials are labelled model assumptions, not forecasts.",
+      "stats": [
+        "14 pages",
+        "113 references",
+        "FY2027–31 model",
+        "$12.7m FY31 revenue (base)"
+      ],
+      "doc": "Starlink_Coast_Guard_Business_Plan.docx",
+      "related_files": [
+        "Starlink_Coast_Guard_Financial_Model.xlsx",
+        "Starlink_Coast_Guard_Business_Plan.pdf"
+      ],
+      "related_projects": [
+        "global-coast-guard-procurement",
+        "starlink-government-premium-features"
+      ],
+      "short_summary": "Business plan for selling Starlink connectivity to non-US coast guards as an authorized reseller/integrator, with an illustrative FY2027–31 model reaching $12.7m revenue in the base case."
     }
   ]
 }
