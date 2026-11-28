@@ -1,5 +1,208 @@
 [
  {
+  "day": "2026-11-27",
+  "title": "Satellite Jobs Tracker — Friday, Nov 27, 2026",
+  "summary": "4 new postings (3 at Amazon Leo, 1 at Eutelsat Group), 14 closed, 1,480 open across 4 companies.",
+  "url": "jobs/2026-11-27/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 274,
+    "new": 0,
+    "closed": 3
+   },
+   "Amazon Leo": {
+    "open": 1061,
+    "new": 3,
+    "closed": 10
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 95,
+    "new": 1,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 50,
+    "new": 0,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-27.csv"
+ },
+ {
+  "day": "2026-11-26",
+  "title": "Satellite Jobs Tracker — Thursday, Nov 26, 2026",
+  "summary": "27 new postings (24 at Amazon Leo, 2 at Eutelsat Group, 1 at Telesat), 26 closed, 1,490 open across 4 companies.",
+  "url": "jobs/2026-11-26/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 277,
+    "new": 0,
+    "closed": 1
+   },
+   "Amazon Leo": {
+    "open": 1068,
+    "new": 24,
+    "closed": 24
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 94,
+    "new": 2,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 1,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-26.csv"
+ },
+ {
+  "day": "2026-11-25",
+  "title": "Satellite Jobs Tracker — Wednesday, Nov 25, 2026",
+  "summary": "34 new postings (29 at Amazon Leo, 3 at AST SpaceMobile, 2 at Eutelsat Group), 28 closed, 1,489 open across 4 companies.",
+  "url": "jobs/2026-11-25/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 278,
+    "new": 3,
+    "closed": 3
+   },
+   "Amazon Leo": {
+    "open": 1068,
+    "new": 29,
+    "closed": 23
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 92,
+    "new": 2,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 0,
+    "closed": 2
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-25.csv"
+ },
+ {
+  "day": "2026-11-24",
+  "title": "Satellite Jobs Tracker — Tuesday, Nov 24, 2026",
+  "summary": "41 new postings (32 at Amazon Leo, 3 at AST SpaceMobile, 3 at Eutelsat Group, 3 at Telesat), 24 closed, 1,483 open across 4 companies.",
+  "url": "jobs/2026-11-24/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 278,
+    "new": 3,
+    "closed": 2
+   },
+   "Amazon Leo": {
+    "open": 1062,
+    "new": 32,
+    "closed": 20
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 90,
+    "new": 3,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 53,
+    "new": 3,
+    "closed": 2
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-24.csv"
+ },
+ {
+  "day": "2026-11-23",
+  "title": "Satellite Jobs Tracker — Monday, Nov 23, 2026",
+  "summary": "32 new postings (23 at Amazon Leo, 3 at AST SpaceMobile, 3 at Eutelsat Group, 3 at Telesat), 41 closed, 1,466 open across 4 companies.",
+  "url": "jobs/2026-11-23/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 277,
+    "new": 3,
+    "closed": 2
+   },
+   "Amazon Leo": {
+    "open": 1050,
+    "new": 23,
+    "closed": 36
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 87,
+    "new": 3,
+    "closed": 1
+   },
+   "Telesat": {
+    "open": 52,
+    "new": 3,
+    "closed": 2
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-23.csv"
+ },
+ {
+  "day": "2026-11-20",
+  "title": "Satellite Jobs Tracker — Friday, Nov 20, 2026",
+  "summary": "35 new postings (30 at Amazon Leo, 2 at AST SpaceMobile, 2 at Eutelsat Group, 1 at Telesat), 35 closed, 1,475 open across 4 companies.",
+  "url": "jobs/2026-11-20/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 276,
+    "new": 2,
+    "closed": 3
+   },
+   "Amazon Leo": {
+    "open": 1063,
+    "new": 30,
+    "closed": 29
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 85,
+    "new": 2,
+    "closed": 2
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 1,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-20.csv"
+ },
+ {
+  "day": "2026-11-19",
+  "title": "Satellite Jobs Tracker — Thursday, Nov 19, 2026",
+  "summary": "38 new postings (35 at Amazon Leo, 3 at Eutelsat Group), 26 closed, 1,475 open across 4 companies.",
+  "url": "jobs/2026-11-19/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 277,
+    "new": 0,
+    "closed": 5
+   },
+   "Amazon Leo": {
+    "open": 1062,
+    "new": 35,
+    "closed": 17
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 85,
+    "new": 3,
+    "closed": 2
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 0,
+    "closed": 2
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-19.csv"
+ },
+ {
   "day": "2026-11-18",
   "title": "Satellite Jobs Tracker — Wednesday, Nov 18, 2026",
   "summary": "32 new postings (27 at Amazon Leo, 4 at AST SpaceMobile, 1 at Telesat), 34 closed, 1,463 open across 4 companies.",

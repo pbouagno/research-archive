@@ -132,7 +132,10 @@
         "European_Government_Directory_SharePoint.csv",
         "European_Government_Directory_SharePoint_Page.docx"
       ],
-      "short_summary": "A directory of 530 ministries, 489 agencies and 28 EU bodies across 31 European countries, with official links and SharePoint-ready exports."
+      "short_summary": "A directory of 530 ministries, 489 agencies and 28 EU bodies across 31 European countries, with official links and SharePoint-ready exports.",
+      "related_projects": [
+        "global-coast-guard-procurement"
+      ]
     },
     {
       "slug": "satellite-d2d-business-case-for-mnos",
@@ -1330,7 +1333,8 @@
         "iris2-satcombw4-cost-timeline-evolution",
         "korea-mnd-space-strategy-analysis",
         "civil-gov-satcom-tenders-rfp-sites",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "global-coast-guard-procurement"
       ],
       "short_summary": "Official RFP portals and a dated watchlist of government satcom tenders and programmes across Europe and Asia-Pacific, with near-term NATO, EDA and Australia closings flagged."
     },
@@ -1357,7 +1361,8 @@
         "gov-satcom-tenders-rfp-europe-asia",
         "iris2-satcombw4-cost-timeline-evolution",
         "ict-ministries-connectivity-programs",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "global-coast-guard-procurement"
       ],
       "short_summary": "Civil satcom RFP portals and a dated watchlist for emergency services, blue-light networks and digital resilience, with Europe and Asia-Pacific in depth plus notable programmes in the US, Canada, Brazil, Saudi Arabia and Kenya."
     },
@@ -1437,6 +1442,37 @@
         "leo-satellite-comms-report"
       ],
       "short_summary": "24 candidate Starlink premium features for civil and federal government, scored for demand, willingness to pay and feasibility, with a prioritised roadmap. Sections 1–2 are sourced fact; sections 3–5 are analysis."
+    },
+    {
+      "slug": "global-coast-guard-procurement",
+      "title": "Global Coast Guard Procurement Contacts",
+      "date": "2026-11-27T15:36",
+      "tags": [
+        "Government",
+        "Directory",
+        "Defense",
+        "LEO Satellite"
+      ],
+      "summary": "A prospecting directory of non-US coast guards and equivalent maritime security agencies, with procurement routes and published contacts for satcom sales, compiled 26–27 November 2026. It covers 162 agencies in 150 countries and territories (depth on 54 priority agencies), 37 indirect channels (resellers, shipyards, primes, donor and EU/NATO frameworks) and 107 tender portals. Only institutional contacts published by the agency or in an official notice are included; 19 agencies have a standing procurement contact, 18 name a contact per tender, and 100 had none found. A companion workbook holds the full agency, channel and portal tables; every workbook link was curl-checked.",
+      "stats": [
+        "4 pages",
+        "56 references",
+        "162 agencies",
+        "150 countries",
+        "37 channels",
+        "107 portals"
+      ],
+      "doc": "Global_Coast_Guard_Procurement_Contacts.docx",
+      "related_files": [
+        "Global_Coast_Guard_Procurement_Contacts.xlsx",
+        "cgp/Global_Coast_Guard_Procurement_Contacts.pdf"
+      ],
+      "related_projects": [
+        "gov-satcom-tenders-rfp-europe-asia",
+        "civil-gov-satcom-tenders-rfp-sites",
+        "european-government-departments-and-agencies"
+      ],
+      "short_summary": "Procurement routes and published contacts for selling satcom to 162 non-US coast guards and maritime security agencies in 150 countries, with 37 indirect channels and 107 tender portals."
     }
   ]
 }

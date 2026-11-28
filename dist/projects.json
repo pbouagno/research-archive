@@ -220,6 +220,9 @@
         "European_Government_Directory_SharePoint_Page.docx"
       ],
       "short_summary": "A directory of 530 ministries, 489 agencies and 28 EU bodies across 31 European countries, with official links and SharePoint-ready exports.",
+      "related_projects": [
+        "global-coast-guard-procurement"
+      ],
       "url": "projects/european-government-departments-and-agencies/index.html",
       "downloads": [
         {
@@ -247,7 +250,12 @@
           "ext": "DOCX"
         }
       ],
-      "related_titles": [],
+      "related_titles": [
+        {
+          "slug": "global-coast-guard-procurement",
+          "title": "Global Coast Guard Procurement Contacts"
+        }
+      ],
       "date_label": "Oct 26, 2026",
       "links_found": 1073,
       "images": 0
@@ -1680,7 +1688,8 @@
         "iris2-satcombw4-cost-timeline-evolution",
         "korea-mnd-space-strategy-analysis",
         "civil-gov-satcom-tenders-rfp-sites",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "global-coast-guard-procurement"
       ],
       "short_summary": "Official RFP portals and a dated watchlist of government satcom tenders and programmes across Europe and Asia-Pacific, with near-term NATO, EDA and Australia closings flagged.",
       "url": "projects/gov-satcom-tenders-rfp-europe-asia/index.html",
@@ -1712,6 +1721,10 @@
         {
           "slug": "starlink-government-premium-features",
           "title": "Augmented Starlink Features for Government Use Cases"
+        },
+        {
+          "slug": "global-coast-guard-procurement",
+          "title": "Global Coast Guard Procurement Contacts"
         }
       ],
       "date_label": "Nov 12, 2026",
@@ -1741,7 +1754,8 @@
         "gov-satcom-tenders-rfp-europe-asia",
         "iris2-satcombw4-cost-timeline-evolution",
         "ict-ministries-connectivity-programs",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "global-coast-guard-procurement"
       ],
       "short_summary": "Civil satcom RFP portals and a dated watchlist for emergency services, blue-light networks and digital resilience, with Europe and Asia-Pacific in depth plus notable programmes in the US, Canada, Brazil, Saudi Arabia and Kenya.",
       "url": "projects/civil-gov-satcom-tenders-rfp-sites/index.html",
@@ -1769,6 +1783,10 @@
         {
           "slug": "starlink-government-premium-features",
           "title": "Augmented Starlink Features for Government Use Cases"
+        },
+        {
+          "slug": "global-coast-guard-procurement",
+          "title": "Global Coast Guard Procurement Contacts"
         }
       ],
       "date_label": "Nov 13, 2026",
@@ -1929,6 +1947,75 @@
       "date_label": "Nov 18, 2026",
       "links_found": 108,
       "images": 2
+    },
+    {
+      "slug": "global-coast-guard-procurement",
+      "title": "Global Coast Guard Procurement Contacts",
+      "date": "2026-11-27T15:36",
+      "tags": [
+        "Government",
+        "Directory",
+        "Defense",
+        "LEO Satellite"
+      ],
+      "summary": "A prospecting directory of non-US coast guards and equivalent maritime security agencies, with procurement routes and published contacts for satcom sales, compiled 26–27 November 2026. It covers 162 agencies in 150 countries and territories (depth on 54 priority agencies), 37 indirect channels (resellers, shipyards, primes, donor and EU/NATO frameworks) and 107 tender portals. Only institutional contacts published by the agency or in an official notice are included; 19 agencies have a standing procurement contact, 18 name a contact per tender, and 100 had none found. A companion workbook holds the full agency, channel and portal tables; every workbook link was curl-checked.",
+      "stats": [
+        "4 pages",
+        "56 references",
+        "162 agencies",
+        "150 countries",
+        "37 channels",
+        "107 portals"
+      ],
+      "doc": "Global_Coast_Guard_Procurement_Contacts.docx",
+      "related_files": [
+        "Global_Coast_Guard_Procurement_Contacts.xlsx",
+        "cgp/Global_Coast_Guard_Procurement_Contacts.pdf"
+      ],
+      "related_projects": [
+        "gov-satcom-tenders-rfp-europe-asia",
+        "civil-gov-satcom-tenders-rfp-sites",
+        "european-government-departments-and-agencies"
+      ],
+      "short_summary": "Procurement routes and published contacts for selling satcom to 162 non-US coast guards and maritime security agencies in 150 countries, with 37 indirect channels and 107 tender portals.",
+      "url": "projects/global-coast-guard-procurement/index.html",
+      "downloads": [
+        {
+          "name": "Global_Coast_Guard_Procurement_Contacts.docx",
+          "href": "files/Global_Coast_Guard_Procurement_Contacts.docx",
+          "size": "49.0 KB",
+          "ext": "DOCX"
+        },
+        {
+          "name": "Global_Coast_Guard_Procurement_Contacts.xlsx",
+          "href": "files/Global_Coast_Guard_Procurement_Contacts.xlsx",
+          "size": "95.6 KB",
+          "ext": "XLSX"
+        },
+        {
+          "name": "Global_Coast_Guard_Procurement_Contacts.pdf",
+          "href": "files/Global_Coast_Guard_Procurement_Contacts.pdf",
+          "size": "218.3 KB",
+          "ext": "PDF"
+        }
+      ],
+      "related_titles": [
+        {
+          "slug": "gov-satcom-tenders-rfp-europe-asia",
+          "title": "Government Satcom Programmes, Tenders and RFP Portals to Track: Europe and Asia-Pacific"
+        },
+        {
+          "slug": "civil-gov-satcom-tenders-rfp-sites",
+          "title": "Civil and Federal Government Satcom Programmes, Tenders and RFP Portals to Track: Europe and Asia-Pacific (with notable programmes elsewhere)"
+        },
+        {
+          "slug": "european-government-departments-and-agencies",
+          "title": "European Government Departments and Agencies"
+        }
+      ],
+      "date_label": "Nov 27, 2026",
+      "links_found": 56,
+      "images": 0
     }
   ]
 }
