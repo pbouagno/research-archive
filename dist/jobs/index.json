@@ -1,5 +1,179 @@
 [
  {
+  "day": "2026-12-07",
+  "title": "Satellite Jobs Tracker — Monday, Dec 7, 2026",
+  "summary": "29 new postings (29 at Amazon Leo), 46 closed, 1,460 open across 4 companies.",
+  "url": "jobs/2026-12-07/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 273,
+    "new": 0,
+    "closed": 2
+   },
+   "Amazon Leo": {
+    "open": 1035,
+    "new": 29,
+    "closed": 41
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 101,
+    "new": 0,
+    "closed": 1
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 0,
+    "closed": 2
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-07.csv"
+ },
+ {
+  "day": "2026-12-04",
+  "title": "Satellite Jobs Tracker — Friday, Dec 4, 2026",
+  "summary": "15 new postings (15 at Amazon Leo), 31 closed, 1,477 open across 4 companies.",
+  "url": "jobs/2026-12-04/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 275,
+    "new": 0,
+    "closed": 1
+   },
+   "Amazon Leo": {
+    "open": 1047,
+    "new": 15,
+    "closed": 29
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 102,
+    "new": 0,
+    "closed": 1
+   },
+   "Telesat": {
+    "open": 53,
+    "new": 0,
+    "closed": 0
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-04.csv"
+ },
+ {
+  "day": "2026-12-03",
+  "title": "Satellite Jobs Tracker — Thursday, Dec 3, 2026",
+  "summary": "43 new postings (34 at Amazon Leo, 7 at AST SpaceMobile, 1 at Eutelsat Group, 1 at Telesat), 45 closed, 1,493 open across 4 companies.",
+  "url": "jobs/2026-12-03/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 276,
+    "new": 7,
+    "closed": 4
+   },
+   "Amazon Leo": {
+    "open": 1061,
+    "new": 34,
+    "closed": 39
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 103,
+    "new": 1,
+    "closed": 1
+   },
+   "Telesat": {
+    "open": 53,
+    "new": 1,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-03.csv"
+ },
+ {
+  "day": "2026-12-02",
+  "title": "Satellite Jobs Tracker — Wednesday, Dec 2, 2026",
+  "summary": "28 new postings (22 at Amazon Leo, 2 at AST SpaceMobile, 2 at Eutelsat Group, 2 at Telesat), 45 closed, 1,495 open across 4 companies.",
+  "url": "jobs/2026-12-02/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 273,
+    "new": 2,
+    "closed": 9
+   },
+   "Amazon Leo": {
+    "open": 1066,
+    "new": 22,
+    "closed": 34
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 103,
+    "new": 2,
+    "closed": 1
+   },
+   "Telesat": {
+    "open": 53,
+    "new": 2,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-02.csv"
+ },
+ {
+  "day": "2026-12-01",
+  "title": "Satellite Jobs Tracker — Tuesday, Dec 1, 2026",
+  "summary": "49 new postings (35 at Amazon Leo, 9 at AST SpaceMobile, 3 at Eutelsat Group, 2 at Telesat), 16 closed, 1,512 open across 4 companies.",
+  "url": "jobs/2026-12-01/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 280,
+    "new": 9,
+    "closed": 1
+   },
+   "Amazon Leo": {
+    "open": 1078,
+    "new": 35,
+    "closed": 14
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 102,
+    "new": 3,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 52,
+    "new": 2,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-01.csv"
+ },
+ {
+  "day": "2026-11-30",
+  "title": "Satellite Jobs Tracker — Monday, Nov 30, 2026",
+  "summary": "12 new postings (7 at Amazon Leo, 4 at Eutelsat Group, 1 at Telesat), 13 closed, 1,479 open across 4 companies.",
+  "url": "jobs/2026-11-30/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 272,
+    "new": 0,
+    "closed": 2
+   },
+   "Amazon Leo": {
+    "open": 1057,
+    "new": 7,
+    "closed": 11
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 99,
+    "new": 4,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 1,
+    "closed": 0
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-11-30.csv"
+ },
+ {
   "day": "2026-11-27",
   "title": "Satellite Jobs Tracker — Friday, Nov 27, 2026",
   "summary": "4 new postings (3 at Amazon Leo, 1 at Eutelsat Group), 14 closed, 1,480 open across 4 companies.",
