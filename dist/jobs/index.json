@@ -1,5 +1,92 @@
 [
  {
+  "day": "2026-12-10",
+  "title": "Satellite Jobs Tracker — Thursday, Dec 10, 2026",
+  "summary": "35 new postings (34 at Amazon Leo, 1 at AST SpaceMobile), 31 closed, 1,455 open across 4 companies.",
+  "url": "jobs/2026-12-10/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 264,
+    "new": 1,
+    "closed": 0
+   },
+   "Amazon Leo": {
+    "open": 1039,
+    "new": 34,
+    "closed": 30
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 102,
+    "new": 0,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 50,
+    "new": 0,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-10.csv"
+ },
+ {
+  "day": "2026-12-09",
+  "title": "Satellite Jobs Tracker — Wednesday, Dec 9, 2026",
+  "summary": "25 new postings (23 at Amazon Leo, 1 at Eutelsat Group, 1 at Telesat), 27 closed, 1,451 open across 4 companies.",
+  "url": "jobs/2026-12-09/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 263,
+    "new": 0,
+    "closed": 0
+   },
+   "Amazon Leo": {
+    "open": 1035,
+    "new": 23,
+    "closed": 26
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 102,
+    "new": 1,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 1,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-09.csv"
+ },
+ {
+  "day": "2026-12-08",
+  "title": "Satellite Jobs Tracker — Tuesday, Dec 8, 2026",
+  "summary": "29 new postings (28 at Amazon Leo, 1 at Telesat), 36 closed, 1,453 open across 4 companies.",
+  "url": "jobs/2026-12-08/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 263,
+    "new": 0,
+    "closed": 10
+   },
+   "Amazon Leo": {
+    "open": 1038,
+    "new": 28,
+    "closed": 25
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 101,
+    "new": 0,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 51,
+    "new": 1,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-08.csv"
+ },
+ {
   "day": "2026-12-07",
   "title": "Satellite Jobs Tracker — Monday, Dec 7, 2026",
   "summary": "29 new postings (29 at Amazon Leo), 46 closed, 1,460 open across 4 companies.",

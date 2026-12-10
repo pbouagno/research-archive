@@ -1362,7 +1362,8 @@
         "iris2-satcombw4-cost-timeline-evolution",
         "ict-ministries-connectivity-programs",
         "starlink-government-premium-features",
-        "global-coast-guard-procurement"
+        "global-coast-guard-procurement",
+        "airbus-agnet-competitors"
       ],
       "short_summary": "Civil satcom RFP portals and a dated watchlist for emergency services, blue-light networks and digital resilience, with Europe and Asia-Pacific in depth plus notable programmes in the US, Canada, Brazil, Saudi Arabia and Kenya."
     },
@@ -1440,7 +1441,8 @@
         "gov-satcom-tenders-rfp-europe-asia",
         "amazon-leo-pdf-spec-links",
         "leo-satellite-comms-report",
-        "starlink-coast-guard-business-plan"
+        "starlink-coast-guard-business-plan",
+        "airbus-agnet-competitors"
       ],
       "short_summary": "24 candidate Starlink premium features for civil and federal government, scored for demand, willingness to pay and feasibility, with a prioritised roadmap. Sections 1–2 are sourced fact; sections 3–5 are analysis."
     },
@@ -1529,9 +1531,41 @@
         "evp/Global_Emergency_Vehicle_Procurement_Contacts.pdf"
       ],
       "related_projects": [
-        "global-coast-guard-procurement"
+        "global-coast-guard-procurement",
+        "airbus-agnet-competitors"
       ],
       "short_summary": "Fire, ambulance and police vehicle buyers in 195 non-US countries, with central frameworks, tender portals and published procurement contacts, plus a connectivity angle as fleets adopt LEO backup."
+    },
+    {
+      "slug": "airbus-agnet-competitors",
+      "title": "Airbus Agnet and Competing Mission-Critical PTT Services for Emergency Services",
+      "date": "2026-12-10T09:34",
+      "tags": [
+        "Public Safety",
+        "Emergency Response",
+        "Government",
+        "LEO Satellite"
+      ],
+      "summary": "By Intel Bob. A brief on Airbus Agnet and competing mission-critical push-to-talk services for police, fire and EMS, and what the market means for Starlink, as of 10 December 2026. Airbus leads Europe’s national broadband programmes: France’s RRF, Finland’s Virve 2 and Sweden’s SWEN, plus Spain’s SIRDEE as Telefónica’s partner. Samsung won the UK ESN, FirstNet PTT and Korea’s SafeNet. Motorola still dominates the older land-mobile radio market and is the only major PTT vendor with a public Starlink link, via T-Mobile T-Satellite. Frequentis took 51% of Nemergent in July 2026. Airbus pairs Agnet with OneWeb, not Starlink. Of 16 national programmes, seven have not yet picked a platform (Norway, Netherlands, Belgium, Germany, Switzerland, Australia, Canada). For Starlink, the recommendation is to sell the connectivity under the PTT platforms — vehicle routers, deployables and remote sites — rather than compete with the platforms themselves.",
+      "stats": [
+        "9 pages",
+        "146 references",
+        "31 Agnet deployments",
+        "23 competitors",
+        "16 national programmes",
+        "7 still open"
+      ],
+      "doc": "Airbus_Agnet_and_Competitors_Brief.docx",
+      "related_files": [
+        "Airbus_Agnet_and_Competitors_Brief.pdf",
+        "Airbus_Agnet_Competitor_Matrix.xlsx"
+      ],
+      "related_projects": [
+        "global-emergency-vehicle-procurement",
+        "civil-gov-satcom-tenders-rfp-sites",
+        "starlink-government-premium-features"
+      ],
+      "short_summary": "Airbus Agnet versus Samsung, Motorola and Frequentis in mission-critical PTT for emergency services, and why Starlink should sell the connectivity under those platforms."
     }
   ]
 }
