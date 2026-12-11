@@ -87,7 +87,8 @@
       "related_files": [],
       "short_summary": "A plan for a multi-orbit managed satcom integrator selling non-military connectivity to civil government agencies through verified contract vehicles.",
       "related_projects": [
-        "ict-ministries-connectivity-programs"
+        "ict-ministries-connectivity-programs",
+        "starlink-intl-gov-nonmilitary-tam"
       ]
     },
     {
@@ -1363,7 +1364,8 @@
         "ict-ministries-connectivity-programs",
         "starlink-government-premium-features",
         "global-coast-guard-procurement",
-        "airbus-agnet-competitors"
+        "airbus-agnet-competitors",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Civil satcom RFP portals and a dated watchlist for emergency services, blue-light networks and digital resilience, with Europe and Asia-Pacific in depth plus notable programmes in the US, Canada, Brazil, Saudi Arabia and Kenya."
     },
@@ -1442,7 +1444,8 @@
         "amazon-leo-pdf-spec-links",
         "leo-satellite-comms-report",
         "starlink-coast-guard-business-plan",
-        "airbus-agnet-competitors"
+        "airbus-agnet-competitors",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "24 candidate Starlink premium features for civil and federal government, scored for demand, willingness to pay and feasibility, with a prioritised roadmap. Sections 1–2 are sourced fact; sections 3–5 are analysis."
     },
@@ -1475,7 +1478,8 @@
         "civil-gov-satcom-tenders-rfp-sites",
         "european-government-departments-and-agencies",
         "starlink-coast-guard-business-plan",
-        "global-emergency-vehicle-procurement"
+        "global-emergency-vehicle-procurement",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Procurement routes and published contacts for selling satcom to 162 non-US coast guards and maritime security agencies in 150 countries, with 37 indirect channels and 107 tender portals."
     },
@@ -1503,7 +1507,8 @@
       ],
       "related_projects": [
         "global-coast-guard-procurement",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Business plan for selling Starlink connectivity to non-US coast guards as an authorized reseller/integrator, with an illustrative FY2027–31 model reaching $12.7m revenue in the base case."
     },
@@ -1532,7 +1537,8 @@
       ],
       "related_projects": [
         "global-coast-guard-procurement",
-        "airbus-agnet-competitors"
+        "airbus-agnet-competitors",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Fire, ambulance and police vehicle buyers in 195 non-US countries, with central frameworks, tender portals and published procurement contacts, plus a connectivity angle as fleets adopt LEO backup."
     },
@@ -1563,9 +1569,44 @@
       "related_projects": [
         "global-emergency-vehicle-procurement",
         "civil-gov-satcom-tenders-rfp-sites",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Airbus Agnet versus Samsung, Motorola and Frequentis in mission-critical PTT for emergency services, and why Starlink should sell the connectivity under those platforms."
+    },
+    {
+      "slug": "starlink-intl-gov-nonmilitary-tam",
+      "title": "Starlink International Government (Non-Military) TAM Analysis",
+      "date": "2026-12-10T16:31",
+      "tags": [
+        "Starlink",
+        "Government",
+        "Market Analysis",
+        "LEO Satellite"
+      ],
+      "summary": "By Intel Bob. A bottom-up and top-down sizing of Starlink’s international, non-military government market outside the US, dated 10 December 2026. The Base TAM is $1.80bn a year (Low $0.98bn, High $2.89bn); SAM-now is $0.92bn, SAM-2030 is $1.25bn and SOM 2030 is $0.38bn. Schools, health and universal service ($749m) and emergency services and public safety ($540m) together make up 72% of the market. The top-down cross-check is about $1.15bn. Market sizes are model results from sourced inputs, not forecasts. The companion workbook holds the live Low, Base and High model.",
+      "stats": [
+        "11 pages",
+        "123 references",
+        "Base TAM $1.80bn/yr",
+        "SAM-now $0.92bn",
+        "SOM 2030 $0.38bn"
+      ],
+      "doc": "Starlink_Intl_Gov_NonMilitary_TAM.docx",
+      "related_files": [
+        "Starlink_Intl_Gov_NonMilitary_TAM.pdf",
+        "Starlink_Intl_Gov_NonMilitary_TAM_Model.xlsx"
+      ],
+      "related_projects": [
+        "starlink-government-premium-features",
+        "civil-gov-satcom-tenders-rfp-sites",
+        "global-emergency-vehicle-procurement",
+        "airbus-agnet-competitors",
+        "global-coast-guard-procurement",
+        "starlink-coast-guard-business-plan",
+        "leo-satcom-civil-gov-business-plan"
+      ],
+      "short_summary": "Sizes Starlink’s non-military government market outside the US: Base TAM $1.80bn a year, SAM-now $0.92bn and SOM 2030 $0.38bn, with schools, health and emergency services making up 72%."
     }
   ]
 }

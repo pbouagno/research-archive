@@ -143,7 +143,8 @@
       "related_files": [],
       "short_summary": "A plan for a multi-orbit managed satcom integrator selling non-military connectivity to civil government agencies through verified contract vehicles.",
       "related_projects": [
-        "ict-ministries-connectivity-programs"
+        "ict-ministries-connectivity-programs",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "url": "projects/leo-satcom-civil-gov-business-plan/index.html",
       "downloads": [
@@ -158,6 +159,10 @@
         {
           "slug": "ict-ministries-connectivity-programs",
           "title": "Affordable Internet and Digital Connectivity Programmes of National ICT Ministries: Who Runs Them, What They Fund, and How They Are Performing"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Oct 26, 2026",
@@ -1756,7 +1761,8 @@
         "ict-ministries-connectivity-programs",
         "starlink-government-premium-features",
         "global-coast-guard-procurement",
-        "airbus-agnet-competitors"
+        "airbus-agnet-competitors",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Civil satcom RFP portals and a dated watchlist for emergency services, blue-light networks and digital resilience, with Europe and Asia-Pacific in depth plus notable programmes in the US, Canada, Brazil, Saudi Arabia and Kenya.",
       "url": "projects/civil-gov-satcom-tenders-rfp-sites/index.html",
@@ -1792,6 +1798,10 @@
         {
           "slug": "airbus-agnet-competitors",
           "title": "Airbus Agnet and Competing Mission-Critical PTT Services for Emergency Services"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Nov 13, 2026",
@@ -1921,7 +1931,8 @@
         "amazon-leo-pdf-spec-links",
         "leo-satellite-comms-report",
         "starlink-coast-guard-business-plan",
-        "airbus-agnet-competitors"
+        "airbus-agnet-competitors",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "24 candidate Starlink premium features for civil and federal government, scored for demand, willingness to pay and feasibility, with a prioritised roadmap. Sections 1–2 are sourced fact; sections 3–5 are analysis.",
       "url": "projects/starlink-government-premium-features/index.html",
@@ -1957,6 +1968,10 @@
         {
           "slug": "airbus-agnet-competitors",
           "title": "Airbus Agnet and Competing Mission-Critical PTT Services for Emergency Services"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Nov 18, 2026",
@@ -1992,7 +2007,8 @@
         "civil-gov-satcom-tenders-rfp-sites",
         "european-government-departments-and-agencies",
         "starlink-coast-guard-business-plan",
-        "global-emergency-vehicle-procurement"
+        "global-emergency-vehicle-procurement",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Procurement routes and published contacts for selling satcom to 162 non-US coast guards and maritime security agencies in 150 countries, with 37 indirect channels and 107 tender portals.",
       "url": "projects/global-coast-guard-procurement/index.html",
@@ -2036,6 +2052,10 @@
         {
           "slug": "global-emergency-vehicle-procurement",
           "title": "Global Emergency-Vehicle Procurement: Fire, Ambulance and Police Buyers, Frameworks and Tender Sites"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Nov 27, 2026",
@@ -2066,7 +2086,8 @@
       ],
       "related_projects": [
         "global-coast-guard-procurement",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Business plan for selling Starlink connectivity to non-US coast guards as an authorized reseller/integrator, with an illustrative FY2027–31 model reaching $12.7m revenue in the base case.",
       "url": "projects/starlink-coast-guard-business-plan/index.html",
@@ -2098,6 +2119,10 @@
         {
           "slug": "starlink-government-premium-features",
           "title": "Augmented Starlink Features for Government Use Cases"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Nov 27, 2026",
@@ -2129,7 +2154,8 @@
       ],
       "related_projects": [
         "global-coast-guard-procurement",
-        "airbus-agnet-competitors"
+        "airbus-agnet-competitors",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Fire, ambulance and police vehicle buyers in 195 non-US countries, with central frameworks, tender portals and published procurement contacts, plus a connectivity angle as fleets adopt LEO backup.",
       "url": "projects/global-emergency-vehicle-procurement/index.html",
@@ -2161,6 +2187,10 @@
         {
           "slug": "airbus-agnet-competitors",
           "title": "Airbus Agnet and Competing Mission-Critical PTT Services for Emergency Services"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Dec 7, 2026",
@@ -2194,7 +2224,8 @@
       "related_projects": [
         "global-emergency-vehicle-procurement",
         "civil-gov-satcom-tenders-rfp-sites",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "starlink-intl-gov-nonmilitary-tam"
       ],
       "short_summary": "Airbus Agnet versus Samsung, Motorola and Frequentis in mission-critical PTT for emergency services, and why Starlink should sell the connectivity under those platforms.",
       "url": "projects/airbus-agnet-competitors/index.html",
@@ -2230,11 +2261,103 @@
         {
           "slug": "starlink-government-premium-features",
           "title": "Augmented Starlink Features for Government Use Cases"
+        },
+        {
+          "slug": "starlink-intl-gov-nonmilitary-tam",
+          "title": "Starlink International Government (Non-Military) TAM Analysis"
         }
       ],
       "date_label": "Dec 10, 2026",
       "links_found": 146,
       "images": 0
+    },
+    {
+      "slug": "starlink-intl-gov-nonmilitary-tam",
+      "title": "Starlink International Government (Non-Military) TAM Analysis",
+      "date": "2026-12-10T16:31",
+      "tags": [
+        "Starlink",
+        "Government",
+        "Market Analysis",
+        "LEO Satellite"
+      ],
+      "summary": "By Intel Bob. A bottom-up and top-down sizing of Starlink’s international, non-military government market outside the US, dated 10 December 2026. The Base TAM is $1.80bn a year (Low $0.98bn, High $2.89bn); SAM-now is $0.92bn, SAM-2030 is $1.25bn and SOM 2030 is $0.38bn. Schools, health and universal service ($749m) and emergency services and public safety ($540m) together make up 72% of the market. The top-down cross-check is about $1.15bn. Market sizes are model results from sourced inputs, not forecasts. The companion workbook holds the live Low, Base and High model.",
+      "stats": [
+        "11 pages",
+        "123 references",
+        "Base TAM $1.80bn/yr",
+        "SAM-now $0.92bn",
+        "SOM 2030 $0.38bn"
+      ],
+      "doc": "Starlink_Intl_Gov_NonMilitary_TAM.docx",
+      "related_files": [
+        "Starlink_Intl_Gov_NonMilitary_TAM.pdf",
+        "Starlink_Intl_Gov_NonMilitary_TAM_Model.xlsx"
+      ],
+      "related_projects": [
+        "starlink-government-premium-features",
+        "civil-gov-satcom-tenders-rfp-sites",
+        "global-emergency-vehicle-procurement",
+        "airbus-agnet-competitors",
+        "global-coast-guard-procurement",
+        "starlink-coast-guard-business-plan",
+        "leo-satcom-civil-gov-business-plan"
+      ],
+      "short_summary": "Sizes Starlink’s non-military government market outside the US: Base TAM $1.80bn a year, SAM-now $0.92bn and SOM 2030 $0.38bn, with schools, health and emergency services making up 72%.",
+      "url": "projects/starlink-intl-gov-nonmilitary-tam/index.html",
+      "downloads": [
+        {
+          "name": "Starlink_Intl_Gov_NonMilitary_TAM.docx",
+          "href": "files/Starlink_Intl_Gov_NonMilitary_TAM.docx",
+          "size": "321.2 KB",
+          "ext": "DOCX"
+        },
+        {
+          "name": "Starlink_Intl_Gov_NonMilitary_TAM.pdf",
+          "href": "files/Starlink_Intl_Gov_NonMilitary_TAM.pdf",
+          "size": "842.9 KB",
+          "ext": "PDF"
+        },
+        {
+          "name": "Starlink_Intl_Gov_NonMilitary_TAM_Model.xlsx",
+          "href": "files/Starlink_Intl_Gov_NonMilitary_TAM_Model.xlsx",
+          "size": "140.1 KB",
+          "ext": "XLSX"
+        }
+      ],
+      "related_titles": [
+        {
+          "slug": "starlink-government-premium-features",
+          "title": "Augmented Starlink Features for Government Use Cases"
+        },
+        {
+          "slug": "civil-gov-satcom-tenders-rfp-sites",
+          "title": "Civil and Federal Government Satcom Programmes, Tenders and RFP Portals to Track: Europe and Asia-Pacific (with notable programmes elsewhere)"
+        },
+        {
+          "slug": "global-emergency-vehicle-procurement",
+          "title": "Global Emergency-Vehicle Procurement: Fire, Ambulance and Police Buyers, Frameworks and Tender Sites"
+        },
+        {
+          "slug": "airbus-agnet-competitors",
+          "title": "Airbus Agnet and Competing Mission-Critical PTT Services for Emergency Services"
+        },
+        {
+          "slug": "global-coast-guard-procurement",
+          "title": "Global Coast Guard Procurement Contacts"
+        },
+        {
+          "slug": "starlink-coast-guard-business-plan",
+          "title": "Starlink Coast Guard Business Plan & Go-to-Market"
+        },
+        {
+          "slug": "leo-satcom-civil-gov-business-plan",
+          "title": "Business Plan: LEO Satcom Managed Services for Civil Government"
+        }
+      ],
+      "date_label": "Dec 10, 2026",
+      "links_found": 120,
+      "images": 4
     }
   ]
 }
