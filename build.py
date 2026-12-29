@@ -76,7 +76,7 @@ def page(title, body, depth=0, desc=""):
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{pre}index.html"><span class="logo" aria-hidden="true">◉</span> Intel Bob Research Archive</a>
-    <nav class="site-nav" aria-label="Sections"><a href="{pre}index.html">Research</a><a href="{pre}briefings/index.html">Daily Briefings</a><a href="{pre}jobs/index.html">Satellite Jobs</a><a href="{pre}v2/index.html">Minimal view</a></nav>
+    <nav class="site-nav" aria-label="Sections"><a href="{pre}index.html">Research</a><a href="{pre}briefings/index.html">Daily Briefings</a><a href="{pre}jobs/index.html">Satellite Jobs</a><a href="{pre}launch-manifest/index.html">Launch Manifest</a><a href="{pre}v2/index.html">Minimal view</a></nav>
     <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
   </div>
 </header>
@@ -203,6 +203,109 @@ def model_body(p):
                  f'<a href="{esc(p["model_url"])}">{esc(p["title"])}</a>. {esc(p.get("sign_in_note", ""))} '
                  f'This archive page is a static summary only; it does not re-implement the model.</p>')
     return "\n".join(parts)
+
+def build_launch_manifest(src_dir):
+    """Publish the interactive launch burn-down as a standalone top-level section."""
+    primary = Path(os.environ.get("LAUNCH_BURNDOWN_DIR", src_dir / "launch-burndown"))
+    stored = ROOT / "launch-manifest-src"
+    required = ["index.html", "launch-burndown.xlsx",
+                "historical-oct-2026/index.html", "historical-oct-2026/launch-burndown.xlsx"]
+    source = None
+    for candidate in (primary, stored):
+        if all((candidate / f).is_file() for f in required):
+            source = candidate
+            break
+    if source is None:
+        raise FileNotFoundError(f"Launch Manifest source files not found in {primary} or {stored}")
+
+    files = [Path(f) for f in required[:2]]
+    files += sorted(f.relative_to(source) for f in (source / "historical-oct-2026").rglob("*") if f.is_file())
+    if source != stored:
+        for f in files:
+            (stored / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source / f, stored / f)
+
+    out = DIST / "launch-manifest"
+    for f in files:
+        target = out / f
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / f, target)
+
+    live = "https://launch-burndown-71ce6665.deed.page/"
+    for rel, historical in (("index.html", False), ("historical-oct-2026/index.html", True)):
+        target = out / rel
+        text = target.read_text(encoding="utf-8")
+        home = "../../index.html" if historical else "../index.html"
+        root = "../" if historical else "./"
+
+        # Keep every internal link relative so the same build works under /research-archive/
+        # and at the root of the other local/hosted copies.
+        def rewrite(m):
+            url = html.unescape(m.group(2))
+            if url.startswith(("#", "data:", "mailto:", "javascript:")):
+                return m.group(0)
+            u = urlparse(url)
+            path = u.path
+            if u.scheme in ("http", "https"):
+                if u.netloc != urlparse(live).netloc:
+                    return m.group(0)
+                path = path.lstrip("/")
+                if path in ("", "index.html"):
+                    new = root + "index.html"
+                elif path.startswith("historical-oct-2026/"):
+                    rest = path[len("historical-oct-2026/"):] or "index.html"
+                    new = root + "historical-oct-2026/" + rest
+                else:
+                    new = root + path
+            elif u.scheme or u.netloc:
+                return m.group(0)
+            elif path.startswith("/research-archive/launch-manifest/"):
+                rest = path[len("/research-archive/launch-manifest/"):] or "index.html"
+                if rest.endswith("/"):
+                    rest += "index.html"
+                new = root + rest
+            elif path in ("historical-oct-2026", "historical-oct-2026/"):
+                new = "./historical-oct-2026/index.html"
+            elif path == "historical-oct-2026/index.html" and not historical:
+                new = "./historical-oct-2026/index.html"
+            elif path.endswith(".xlsx") and not path.startswith("/"):
+                new = "./" + Path(path).name
+            elif historical and path in ("../", "../index.html", "./../index.html"):
+                new = "../index.html"
+            else:
+                return m.group(0)
+            if u.query:
+                new += "?" + u.query
+            if u.fragment:
+                new += "#" + u.fragment
+            return f'{m.group(1)}"{html.escape(new, quote=True)}"'
+
+        text = re.sub(r'(<a\b[^>]*?\bhref=)"([^"]*)"', rewrite, text, flags=re.I)
+        text = re.sub(r'<a\b([^>]*?\bhref="[^"]*\.xlsx")(?![^>]*\bdownload\b)([^>]*)>',
+                      r'<a\1 download\2>', text, flags=re.I)
+
+        back = ('<a href="../index.html">← Current Launch Manifest</a><span aria-hidden="true">·</span>'
+                if historical else "")
+        banner = (
+            '<div id="archive-launch-nav" style="display:flex;flex-wrap:wrap;align-items:center;'
+            'gap:4px 10px;margin:0 0 18px;padding:0 0 10px;border-bottom:1px solid rgba(154,161,174,.25);'
+            'font-size:12px;line-height:1.5;color:#9aa1ae;overflow-wrap:anywhere">'
+            f'<a href="{home}" style="color:#8fb4ff">← Intel Bob Research Archive</a>'
+            '<span aria-hidden="true">·</span>'
+            + back +
+            f'<span>A live copy is also at <a href="{live}" target="_blank" rel="noopener noreferrer" '
+            f'style="color:#8fb4ff">{live}</a>.</span></div>'
+        )
+        m = re.search(r'<div class="wrap"[^>]*>', text)
+        if m:
+            text = text[:m.end()] + "\n" + banner + text[m.end():]
+        else:
+            m = re.search(r'<body\b[^>]*>', text, flags=re.I)
+            if not m:
+                raise ValueError(f"No body element in {target}")
+            text = text[:m.end()] + "\n" + banner + text[m.end():]
+        target.write_text(text, encoding="utf-8")
+    print(f"Built Launch Manifest ({len(files)} files) into {out}")
 
 def build():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -340,6 +443,7 @@ def build():
         except Exception as e:
             import traceback; traceback.print_exc()
             print(f"!! daily feeds build failed (projects site is unaffected): {e}", file=sys.stderr)
+    build_launch_manifest(src_dir)
     (DIST / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as-is, no Jekyll
 
     print(f"Built {len(cards)} projects (classic view at /, v2 view at /v2/) into {DIST} ({len(all_tags)} tags)")

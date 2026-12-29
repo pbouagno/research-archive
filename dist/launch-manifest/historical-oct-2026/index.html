@@ -1,0 +1,457 @@
+<!doctype html>
+<!-- build rvm-v5-2026-10-30: standardized constellation controls, editable rockets, charts end 2035 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariane 6 & New Glenn launch manifest burn-down</title>
+<meta name="description" content="Interactive burn-down of the Ariane 6 and New Glenn launch manifests: Amazon Leo, IRIS², TeraWave, Amazon Leo D2D, other customers and any rocket you add.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b0d12;--panel:#12151c;--panel2:#171b24;--border:#262b36;--text:#e7e9ee;--muted:#9aa1ae;--dim:#6b7280;--c1:#4c8dff;--c2:#f5b83d;--c3:#35c4d6;--c4:#8b8f99;--ok:#3ccf7a;--warn:#f0a140;--bad:#ef5b5b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:#8fb4ff}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+header p{color:var(--muted);margin:0;max-width:820px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+nav.toc a:hover{color:var(--text);border-color:#3a4150}
+section{margin-top:34px}
+h2{font-size:19px;margin:0 0 4px}
+.cap{color:var(--dim);font-size:13px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px}.grid>*{min-width:0}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:18px 14px 48px}header h1{font-size:23px}}
+.metric .v{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.metric .l{color:var(--muted);font-size:13px}
+.metric .d{color:var(--dim);font-size:12px;margin-top:4px}
+.metric.warn .v{color:var(--warn)}.metric.ok .v{color:var(--ok)}
+.note{border-left:3px solid var(--c1);background:var(--panel2);padding:12px 14px;border-radius:8px;color:#cdd3de;margin-top:14px;font-size:14px}
+.card h3{font-size:14px;margin:0 0 12px;color:var(--text)}
+label.f{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input[type=number],select{width:100%;background:#0e1117;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font:inherit;font-size:14px}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--c1)}
+.tg{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px;cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:var(--c1)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{background:#0e1117;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--text);color:#0b0d12;border-color:var(--text)}
+.btn{background:#0e1117;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{border-color:#3a4150}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.cad{width:100%;border-collapse:collapse}
+.cad th{font-size:12px;color:var(--dim);text-align:left;font-weight:500;padding:6px 8px}
+.cad td{border-top:1px solid var(--border);padding:6px 8px;font-size:13px;color:var(--muted);vertical-align:middle}
+.cad td:first-child{color:var(--text);width:60px}
+.cad td.in{width:110px}
+.chartbox{position:relative;height:360px}
+@media(max-width:640px){.chartbox{height:280px}.cad td.basis{display:none}.cad th.basis{display:none}}
+.tbl{overflow-x:auto}
+table.sd{margin-top:10px;font-size:12px}table.sd th,table.sd td{padding:5px 6px;white-space:nowrap}table.sd td:first-child{position:sticky;left:0;background:var(--panel);color:var(--text)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{color:var(--dim);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--border);white-space:nowrap}
+table.t td{padding:8px;border-bottom:1px solid #1d222c;vertical-align:top}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#215a3a}.pill.warn{color:var(--warn);border-color:#6a4a1e}.pill.n{color:var(--muted)}
+.src{font-size:12px;color:var(--dim)}
+.tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.tag.rl{color:#8fb4ff;border-color:#2a4a85}.tag.est{color:var(--warn);border-color:#6a4a1e}
+footer{color:var(--dim);font-size:12px;margin-top:40px}
+
+.grid>*{min-width:0}
+table.sd{margin-top:10px;font-size:12px}table.sd th,table.sd td{padding:5px 6px;white-space:nowrap}table.sd td:first-child{position:sticky;left:0;background:var(--panel);color:var(--text)}
+#rocketTbl th.rk{min-width:96px}#rocketTbl td.in{width:auto;min-width:80px}
+.rname{display:flex;gap:4px;align-items:center}.rname input{width:100%;background:#0e1117;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 7px;font:inherit;font-size:13px;font-weight:600}
+.rname input:focus{outline:none;border-color:var(--c1)}
+button.x{background:#0e1117;color:var(--bad);border:1px solid #5a2a2a;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;flex:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.con-h{margin:0 0 10px;font-size:15px}.card.con.bad{border-color:#6a2a2a}
+table.alloc{margin-top:10px}table.alloc td:first-child{width:auto}table.alloc td.in{width:96px}
+.shtot{margin:8px 0 4px;color:var(--muted)}
+@media(max-width:640px){#rocketTbl td.basis,#rocketTbl th.basis{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<div id="archive-launch-nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 18px;padding:0 0 10px;border-bottom:1px solid rgba(154,161,174,.25);font-size:12px;line-height:1.5;color:#9aa1ae;overflow-wrap:anywhere"><a href="../../index.html" style="color:#8fb4ff">← Intel Bob Research Archive</a><span aria-hidden="true">·</span><a href="../index.html">← Current Launch Manifest</a><span aria-hidden="true">·</span><span>A live copy is also at <a href="https://launch-burndown-71ce6665.deed.page/" target="_blank" rel="noopener noreferrer" style="color:#8fb4ff">https://launch-burndown-71ce6665.deed.page/</a>.</span></div>
+<header>
+  <h1>Ariane 6 &amp; New Glenn launch manifest burn-down</h1>
+  <p>How fast Ariane 6, New Glenn and any rocket you add can work through their manifests (Amazon Leo, IRIS², TeraWave, Amazon Leo D2D and other customers) at announced or adjusted cadences, 2026–2035. Data as of 28 Oct 2026; manifest from <a href="https://rocketlaunch.org/launch-schedule" target="_blank" rel="noopener">rocketlaunch.org</a>. <a href="./launch-burndown.xlsx" download>Download the Excel model</a>.</p>
+  <nav class="toc"><a href="#headline">Headline</a><a href="#controls">Scenario controls</a><a href="#burndown">Burn-down</a><a href="#rateVsManifest">Contract vs launches</a><a href="#perYear">Launches per year</a><a href="#deploy">Deployment vs deadlines</a><a href="#summary">Completion</a><a href="#manifest">Manifest</a><a href="#sources">Sources</a></nav>
+</header>
+
+<section id="headline">
+  <h2>Headline at current settings</h2>
+  <p class="cap">Recomputes as you change inputs. Launches are modeled quarterly in whole launches; non-constellation missions fly first once their NET year arrives.</p>
+  <div class="grid g4" id="metrics"></div>
+  <div class="note" id="callout"></div>
+</section>
+
+<section id="controls">
+  <div class="hrow"><h2>Scenario controls</h2><button class="btn" id="reset">Reset to sourced defaults</button></div>
+  <p class="cap">Defaults are the sourced or clearly-labeled estimated values in the Sources table. Your changes are saved in this browser.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Manifest options</h3>
+      <label class="tg"><input type="checkbox" data-k="onOther"> Other commercial &amp; institutional backlog</label>
+      <label class="tg"><input type="checkbox" data-k="ngExtra"> Add 15 New Glenn missions listed on Wikipedia but not rocketlaunch.org</label>
+    </div>
+    <div class="card"><h3>Constellation priority on each rocket</h3>
+      <div class="seg" id="modeSeg" data-k="mode"><button data-v="amazon">Amazon first</button><button data-v="shared">Shared</button><button data-v="new">New programs first</button></div>
+      <p class="src">Amazon first flies Amazon Leo, then IRIS², TeraWave and D2D in that order. Shared gives each launch to the program with the largest backlog. New programs first reverses the order.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="hrow"><h3 style="margin:0">Rockets: launches per year</h3><button class="btn" id="addRocket">+ Add a rocket</button></div>
+    <p class="src" style="margin:6px 0 4px">Click a name to rename it. Added rockets (up to 3) appear in every constellation's rocket split and get their own chart below.</p>
+    <div class="tbl"><table class="cad" id="rocketTbl"></table></div>
+    <p class="src">2026* counts only launches still to fly this year (Nov–Dec). Years after 2035 repeat the 2035 rate so completion dates past 2035 still compute.</p>
+  </div>
+  <h3 style="margin:18px 0 8px;font-size:15px">Constellations</h3>
+  <p class="cap">Every constellation has the same inputs. Shares are percent of the constellation's satellites on each rocket and must total 100%.</p>
+  <div class="grid g2" id="conGrid"></div>
+</section>
+
+<section id="burndown">
+  <h2>Remaining backlog burn-down</h2>
+  <p class="cap">Launches left at the end of each quarter, Q4 2026 to Q4 2035. All launches are whole: each year's rate is split into whole launches per quarter.</p>
+  <div class="card">
+    <div class="seg" id="viewSeg" data-k="view"></div>
+    <div class="chartbox"><canvas id="cBurn" aria-label="Backlog burn-down chart"></canvas></div>
+    <p class="src" id="burnNote" style="margin-top:10px;color:var(--warn)"></p>
+  </div>
+</section>
+
+<section id="rateVsManifest">
+  <h2>Missions on contract vs projected launches</h2>
+  <p class="cap">Bars: missions due each year by program. Line: projected launches that year from the rocket rates. Surplus/deficit = projected − due; green dots are surplus years, red dots are deficits. Carried backlog is the shortfall rolled into the next year.</p>
+  <div class="note" style="margin:0 0 14px">How "missions due" is set: other customers' missions count in their rocketlaunch.org NET year (5 undated Ariane entries in 2034, estimate). Each constellation's launches on a rocket are spread evenly from its first-launch quarter to the end of its due-by year, in whole launches. Edit both in each constellation card above.</div>
+  <div class="grid g2" id="rvmGrid"></div>
+  <div class="card" style="margin-top:14px"><h3>All rockets combined</h3><div class="chartbox"><canvas id="cRvmAll" aria-label="Combined missions on contract vs projected launches"></canvas></div><div class="tbl"><table class="t sd" id="sdAll"></table></div><p class="src" id="rvmAllText" style="margin-top:8px;color:var(--muted)"></p></div>
+  <p class="src" style="margin-top:10px">Whole launches only: satellites on a rocket = ROUND(total × share), launches = ROUNDUP(satellites ÷ sats per launch) (e.g. TeraWave 5,408 ÷ 40 = 135.2 → 136 launches), and each year's launches = rounded cumulative share at that year end − rounded cumulative share at the prior year end, so yearly values are whole and add up exactly. Charts and tables end in 2035; anything not finished by then is listed under each chart.</p>
+</section>
+
+<section id="perYear">
+  <h2>Launches per year by program</h2>
+  <p class="cap">Modeled launches flown each calendar year, all rockets stacked.</p>
+  <div class="card"><div class="chartbox"><canvas id="cYear" aria-label="Launches per year stacked chart"></canvas></div></div>
+</section>
+
+<section id="deploy">
+  <h2>Constellation deployment vs deadlines</h2>
+  <p class="cap">Amazon Leo includes 398 satellites already launched plus every rocket in this model. Dashed verticals mark FCC dates.</p>
+  <div class="card">
+    <div class="seg" id="depSeg" data-k="deployView"><button data-v="pct">% of constellation</button><button data-v="sats">Satellites</button></div>
+    <div class="chartbox"><canvas id="cDep" aria-label="Deployment chart"></canvas></div>
+    <p class="src" id="depText" style="margin-top:10px;color:var(--muted)"></p>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Projected completion by program</h2>
+  <div class="card tbl"><table class="t" id="sumTbl"></table></div>
+</section>
+
+<section id="manifest">
+  <h2>Manifest from rocketlaunch.org</h2>
+  <p class="cap">Scheduled launches as listed on rocketlaunch.org on 28 Oct 2026; NET dates are the site's.</p>
+  <div class="card">
+    <div class="seg" id="manSeg" data-k="manView"><button data-v="a6">Ariane 6 (52 listed)</button><button data-v="ng">New Glenn (30 listed)</button></div>
+    <div class="tbl"><table class="t" id="manTbl"></table></div>
+    <p class="src" id="manNote" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Sources and assumptions</h2>
+  <p class="cap"><span class="tag rl">rocketlaunch.org</span> primary manifest · <span class="tag">other source</span> · <span class="tag est">estimate</span></p>
+  <div class="card tbl"><table class="t" id="srcTbl"></table></div>
+</section>
+<footer>Model: each rocket's yearly rate is split into whole launches per quarter (2026 = remaining launches in Q4). Non-constellation missions are released at the start of their NET year and fly first; constellations share what is left per the priority setting. Not affiliated with Arianespace, Blue Origin, Amazon, the EU or rocketlaunch.org.</footer>
+</div>
+<script>
+(function(){
+// build rvm-v5-2026-10-30: standardized constellation controls, editable rockets, charts end 2035
+const YEARS=[2026,2027,2028,2029,2030,2031,2032,2033,2034,2035];
+const NQ=81,CQ=37,T_JUL2029=11,T_MAR2028=5,AMZ_BASE=398,AMZ_TOTAL=3232,MAX_CUSTOM=3,LS_KEY='launchBurndown.v5';
+const rates=f=>Object.fromEntries(YEARS.map(y=>[y,f(y)]));
+const DEF={
+ rockets:[
+  {id:'a6',name:'Ariane 6',fixed:true,rates:rates(y=>y===2026?2:y===2027?9:10),otherN:0,otherY:2027},
+  {id:'ng',name:'New Glenn',fixed:true,rates:rates(y=>y===2026?1:y===2027?8:y===2028?16:24),otherN:0,otherY:2027}],
+ cons:[
+  {id:'amz',name:'Amazon Leo broadband',on:true,sats:1908,start:0,due:2029,defSpl:45,alloc:{a6:{sh:39.6,spl:36},ng:{sh:60.4,spl:48}}},
+  {id:'iris',name:'IRIS²',on:true,sats:348,start:9,due:2030,defSpl:27,alloc:{a6:{sh:100,spl:27},ng:{sh:0,spl:27}}},
+  {id:'tw',name:'TeraWave',on:true,sats:5408,start:4,due:2031,defSpl:40,alloc:{a6:{sh:0,spl:40},ng:{sh:100,spl:40}}},
+  {id:'d2d',name:'Amazon Leo D2D',on:true,sats:5105,start:5,due:2033,defSpl:40,alloc:{a6:{sh:0,spl:40},ng:{sh:100,spl:40}}}],
+ mode:'amazon',onOther:true,ngExtra:false,view:'rocket',deployView:'pct',manView:'a6'};
+const CON_NOTE={amz:'1,908 = satellites on the 21 Ariane 6 (36 each) and 24 New Glenn (48 each) launches still to fly; 3,232 Gen-1 total, 398 already up. Due by 30 Jul 2029 (FCC).',
+ iris:'348 satellites (330 LEO + 18 MEO); 13 Ariane 6 launches planned for 2029–2030 (27 per launch). No launch contract yet.',
+ tw:'5,408 satellites (5,280 LEO + 128 MEO); deployment from Q4 2027. Sats per launch, rocket share and due-by year are estimates.',
+ d2d:'Up to 5,105 satellites (FCC filing); deployment from 2028. No launch contract announced; sats per launch, share and due-by year are estimates.'};
+const CCOL={amz:'#4c8dff',iris:'#c084fc',tw:'#f5b83d',d2d:'#35c4d6',other:'#8b8f99'};
+const RCOL=['#f5b83d','#35c4d6','#3ccf7a','#ef7b9b','#a3e635'];
+const A6_NOTE={2026:'Sourced: LE-04 NET 23 Nov + MetOp-SG-B1 (6 total in 2026)',2027:'Sourced: Arianespace targets 9–10',2028:'Sourced: 9–10/yr from 2027 (10 used)'};
+const NG_NOTE={2026:'Sourced: return to flight NET 28 Dec',2027:'Estimate (FAA cap is 12/yr until EA approved)',2028:'Estimate',2029:'User baseline: capped at 24/yr from 2029'};
+const A6_OTHER={2026:1,2027:8,2028:5,2029:6,2030:1,2031:2,2032:1,2033:2,2034:5};
+const NG_OTHER={2026:2,2027:3,2028:1};
+const NG_EXTRA={2027:1,2028:2,2029:3,2030:6,2031:2,2033:1};
+const qYear=t=>2026+Math.floor((t+3)/4), qNum=t=>((t+3)%4)+1, qLabel=t=>`Q${qNum(t)} ${qYear(t)}`;
+const fmtDone=t=>t===-1?'Off':t>=999?'After 2046':qLabel(t)+(t>=CQ?' (after 2035)':'');
+const r0=v=>Math.round(v).toLocaleString('en-US'), r1=v=>(Math.round(v*10)/10).toLocaleString('en-US');
+const wh=x=>Math.round(+(+x).toFixed(9)), wc=x=>Math.ceil(+(+x).toFixed(9)); // whole launches: round half up / round up
+const n=(v,d)=>{v=Number(v);return isFinite(v)&&v>=0?v:d;};
+const clampY=v=>Math.min(2035,Math.max(2026,Math.round(n(v,2027))));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||'null');
+ if(s&&Array.isArray(s.rockets)&&s.rockets[0]&&s.rockets[0].id==='a6'&&s.rockets[1]&&s.rockets[1].id==='ng'&&Array.isArray(s.cons)&&s.cons.length===4)return Object.assign(clone(DEF),s);}catch(e){}return clone(DEF);}
+let S=load();
+const save=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}};
+
+function simulate(cad,otherRel,progs,mode){
+ const rem={},byProg={},launched={},done={},perYear={};
+ progs.forEach(p=>{rem[p.id]=p.L;byProg[p.id]=[];launched[p.id]=[];done[p.id]=p.L<=0?-1:999;perYear[p.id]={};});
+ perYear.other={};
+ const otherTotal=Object.values(otherRel).reduce((a,b)=>a+b,0);
+ let queue=0,future=otherTotal;const cum={};progs.forEach(p=>cum[p.id]=0);
+ const remArr=[],otherArr=[];let clear=otherTotal+progs.reduce((a,p)=>a+p.L,0)>0?999:-1;
+ const order=mode==='new'?[...progs].reverse():progs;
+ for(let t=0;t<NQ;t++){
+  const y=qYear(t);
+  if(t===0||qYear(t-1)!==y){const r=otherRel[y]||0;queue+=r;future-=r;}
+  const yc=wh(cad[Math.min(y,2035)-2026]||0),k=qNum(t);let c=y===2026?yc:wh(yc*k/4)-wh(yc*(k-1)/4); // whole launches per quarter
+  const o=Math.min(c,queue);queue-=o;c-=o;perYear.other[y]=(perYear.other[y]||0)+o;
+  let act=order.filter(p=>t>=p.start&&rem[p.id]>1e-9);
+  const give=(p,g)=>{rem[p.id]-=g;cum[p.id]+=g;perYear[p.id][y]=(perYear[p.id][y]||0)+g;};
+  if(mode==='shared'){while(c>=1&&act.length){let b=act[0];act.forEach(p=>{if(rem[p.id]>rem[b.id])b=p;});give(b,1);c-=1;act=act.filter(p=>rem[p.id]>1e-9);}}
+  else{act.forEach(p=>{const g=Math.min(c,rem[p.id]);give(p,g);c-=g;});}
+  progs.forEach(p=>{if(rem[p.id]<1e-6)rem[p.id]=0;if(done[p.id]===999&&rem[p.id]===0)done[p.id]=t;byProg[p.id].push(rem[p.id]);launched[p.id].push(cum[p.id]);});
+  const oLeft=queue+future;otherArr.push(oLeft);
+  const total=oLeft+progs.reduce((a,p)=>a+rem[p.id],0);remArr.push(total);
+  if(clear===999&&total<1e-6)clear=t;
+ }
+ return{rem:remArr,byProg,launched,done,otherRem:otherArr,clear,start:otherTotal+progs.reduce((a,p)=>a+p.L,0),perYear};
+}
+// whole-launch split of a constellation onto one rocket: satellites = ROUND(total x share / sum of shares), launches = ROUNDUP(satellites / sats per launch)
+function shareTot(c){return S.rockets.reduce((a,r)=>a+n((c.alloc[r.id]||{}).sh,0),0);}
+function allocL(c,r){if(!c.on)return 0;const tot=shareTot(c),a=c.alloc[r.id]||{sh:0,spl:c.defSpl},sh=n(a.sh,0),spl=n(a.spl,0);
+ if(tot<=0||sh<=0||spl<=0)return 0;return wc(wh(n(c.sats,0)*sh/tot)/spl);}
+const splOf=(c,r)=>n((c.alloc[r.id]||{}).spl,0);
+function otherRel(r){if(!S.onOther)return{};if(r.id==='a6')return Object.assign({},A6_OTHER);
+ if(r.id==='ng'){const o=Object.assign({},NG_OTHER);if(S.ngExtra)Object.entries(NG_EXTRA).forEach(([k,v])=>o[k]=(o[k]||0)+v);return o;}
+ const c=wh(n(r.otherN,0));return c>0?{[clampY(r.otherY)]:c}:{};}
+const qi=(y,q)=>(y-2026)*4+q;
+// whole-launch spread from the first-launch quarter to the due-by year: launches in year = ROUND(cum share at year end) - ROUND(cum share at prior year end)
+function spreadY(L,sIdx,dueY){sIdx=Math.max(4,sIdx);const eIdx=Math.max(qi(Math.min(2035,dueY),4),qi(2026+Math.floor((sIdx-1)/4),4)),nq=eIdx-sIdx+1;
+ const cum=y=>wh(L*Math.min(nq,Math.max(0,Math.min(eIdx,qi(y,4))-sIdx+1))/nq);return YEARS.map(y=>cum(y)-cum(y-1));}
+function balance(dem,cap){let b=0;const sd=[],bl=[];YEARS.forEach((_,i)=>{sd.push(cap[i]-dem[i]);b=Math.max(0,b+dem[i]-cap[i]);bl.push(b);});return{sd,bl};}
+function model(){
+ const R=S.rockets.map(r=>{const cad=YEARS.map(y=>wh(n(r.rates[y],0)));const oth=otherRel(r);
+  const L={};S.cons.forEach(c=>L[c.id]=allocL(c,r));
+  const sim=simulate(cad,oth,S.cons.map(c=>({id:c.id,L:L[c.id],start:+c.start})),S.mode);
+  const dem={other:YEARS.map(y=>oth[y]||0)};S.cons.forEach(c=>dem[c.id]=spreadY(L[c.id],+c.start+4,clampY(c.due)));
+  dem.total=YEARS.map((_,i)=>Object.values(dem).reduce((a,arr)=>a+arr[i],0));
+  return{r,cad,oth,L,sim,dem,bal:balance(dem.total,cad),leftEnd:sim.rem[CQ-1]};});
+ const C={};S.cons.forEach(c=>{const Lt=R.reduce((a,x)=>a+x.L[c.id],0);
+  const done=Lt<=0?-1:Math.max(...R.filter(x=>x.L[c.id]>0).map(x=>x.sim.done[c.id]));
+  const sats=Array.from({length:NQ},(_,t)=>R.reduce((a,x)=>a+x.sim.launched[c.id][t]*splOf(c,x.r),0));
+  const satsCap=c.on?n(c.sats,0):0;
+  C[c.id]={L:Lt,done,sats:sats.map(v=>Math.min(satsCap,v)),satsTot:Math.min(satsCap,R.reduce((a,x)=>a+x.L[c.id]*splOf(c,x.r),0)),
+   leftEnd:R.reduce((a,x)=>a+x.sim.byProg[c.id][CQ-1],0)};});
+ const amz=C.amz.sats.map(v=>AMZ_BASE+v);
+ return{R,C,amz,amzHalf:amz.findIndex(v=>v>=1616),amzFull:amz.findIndex(v=>v>=AMZ_TOTAL)};
+}
+
+// ---------- controls ----------
+const qOpts=sel=>Array.from({length:29},(_,t)=>`<option value="${t}"${+sel===t?' selected':''}>${qLabel(t)}</option>`).join('');
+function rocketBasis(y){return[A6_NOTE[y]?'A6: '+A6_NOTE[y]:(y>2028?'A6: held at 10 (sourced plateau)':''),'NG: '+(NG_NOTE[y]||'User baseline: 24/yr cap')].filter(Boolean).join(' · ');}
+function buildControls(){
+ const nCustom=S.rockets.filter(r=>!r.fixed).length;
+ const head='<tr><th>Year</th>'+S.rockets.map(r=>`<th class="rk"><div class="rname"><input type="text" maxlength="24" data-rname="${r.id}" value="${esc(r.name)}" aria-label="Rocket name">${r.fixed?'':`<button class="x" data-remove="${r.id}" title="Remove ${esc(r.name)}" aria-label="Remove ${esc(r.name)}">×</button>`}</div></th>`).join('')+'<th class="basis">Basis</th></tr>';
+ const rows=YEARS.map(y=>`<tr><td>${y===2026?'2026*':y}</td>`+S.rockets.map(r=>`<td class="in"><input type="number" min="0" step="1" data-rate="${r.id}" data-y="${y}" value="${esc(r.rates[y])}" aria-label="${esc(r.name)} launches ${y}"></td>`).join('')+`<td class="basis">${rocketBasis(y)}</td></tr>`).join('');
+ const oth='<tr><td>Other missions</td>'+S.rockets.map(r=>r.id==='a6'?'<td class="src">31 from manifest (NET years)</td>':r.id==='ng'?'<td class="src">6 from manifest (+15 with toggle)</td>':`<td class="in"><input type="number" min="0" step="1" data-rother="${r.id}" value="${esc(r.otherN)}" aria-label="${esc(r.name)} other missions"></td>`).join('')+'<td class="basis">Non-constellation missions already on the rocket\'s manifest</td></tr>'
+  +'<tr><td>Their NET year</td>'+S.rockets.map(r=>r.fixed?'<td class="src">per mission</td>':`<td class="in"><input type="number" min="2026" max="2035" step="1" data-rothery="${r.id}" value="${esc(r.otherY)}" aria-label="${esc(r.name)} other missions NET year"></td>`).join('')+'<td class="basis">Custom rockets: all of these are released in this year</td></tr>';
+ document.getElementById('rocketTbl').innerHTML='<thead>'+head+'</thead><tbody>'+rows+oth+'</tbody>';
+ const ab=document.getElementById('addRocket');ab.disabled=nCustom>=MAX_CUSTOM;ab.textContent=nCustom>=MAX_CUSTOM?`Maximum ${MAX_CUSTOM} added rockets`:'+ Add a rocket';
+ document.getElementById('conGrid').innerHTML=S.cons.map(c=>`<div class="card con"><label class="tg con-h"><input type="checkbox" data-con="${c.id}" data-f="on"${c.on?' checked':''}> <b>${esc(c.name)}</b></label>
+  <div class="grid g3" style="gap:8px">
+   <div><label class="f">Satellites to launch</label><input type="number" min="0" step="1" data-con="${c.id}" data-f="sats" value="${esc(c.sats)}"></div>
+   <div><label class="f">First launch</label><select data-con="${c.id}" data-f="start">${qOpts(c.start)}</select></div>
+   <div><label class="f">Due by (year end)</label><input type="number" min="2026" max="2035" step="1" data-con="${c.id}" data-f="due" value="${esc(c.due)}"></div>
+  </div>
+  <table class="cad alloc"><thead><tr><th>Rocket</th><th>Share %</th><th>Sats per launch</th><th style="text-align:right">Launches</th></tr></thead><tbody>
+  ${S.rockets.map(r=>{const a=c.alloc[r.id]||{sh:0,spl:c.defSpl};return `<tr><td data-rlabel="${r.id}">${esc(r.name)}</td><td class="in"><input type="number" min="0" max="100" step="0.1" data-alloc="${c.id}" data-r="${r.id}" data-f="sh" value="${esc(a.sh)}" aria-label="${esc(c.name)} share on ${esc(r.name)}"></td><td class="in"><input type="number" min="1" step="1" data-alloc="${c.id}" data-r="${r.id}" data-f="spl" value="${esc(a.spl)}" aria-label="${esc(c.name)} satellites per ${esc(r.name)} launch"></td><td class="n" id="L-${c.id}-${r.id}" style="text-align:right">–</td></tr>`;}).join('')}
+  </tbody></table>
+  <p class="src shtot" id="shTot-${c.id}"></p><p class="src">${CON_NOTE[c.id]||''}</p></div>`).join('');
+ document.querySelectorAll('input[type=checkbox][data-k]').forEach(i=>i.checked=!!S[i.dataset.k]);
+ buildSegs();
+}
+function buildSegs(){
+ document.getElementById('viewSeg').innerHTML='<button data-v="rocket">By rocket</button>'+S.rockets.map(r=>`<button data-v="${r.id}">${esc(r.name)} by program</button>`).join('');
+ if(S.view!=='rocket'&&!S.rockets.some(r=>r.id===S.view))S.view='rocket';
+ document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S[g.dataset.k]===b.dataset.v)));
+}
+const R_=id=>S.rockets.find(r=>r.id===id), C_=id=>S.cons.find(c=>c.id===id);
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;let hit=true;
+ if(d.rate)R_(d.rate).rates[d.y]=t.value;
+ else if(d.rname!==undefined&&d.rname){R_(d.rname).name=t.value;document.querySelectorAll(`[data-rlabel="${d.rname}"]`).forEach(x=>x.textContent=t.value);}
+ else if(d.rother)R_(d.rother).otherN=t.value;
+ else if(d.rothery)R_(d.rothery).otherY=t.value;
+ else if(d.con&&(d.f==='sats'||d.f==='due'))C_(d.con)[d.f]=t.value;
+ else if(d.alloc){const c=C_(d.alloc);c.alloc[d.r]=c.alloc[d.r]||{sh:0,spl:c.defSpl};c.alloc[d.r][d.f]=t.value;}
+ else hit=false;
+ if(hit){save();render();}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.con&&d.f==='on')C_(d.con).on=t.checked;else if(d.con&&d.f==='start')C_(d.con).start=+t.value;
+ else if(t.type==='checkbox'&&d.k)S[d.k]=t.checked;else if(d.rname){buildSegs();}else return;
+ save();render();});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='addRocket'){const used=S.rockets.map(r=>r.id);const id=['c1','c2','c3'].find(x=>!used.includes(x));if(!id)return;
+  S.rockets.push({id,name:'New rocket '+id.slice(1),fixed:false,rates:rates(()=>0),otherN:0,otherY:2027});S.cons.forEach(c=>c.alloc[id]={sh:0,spl:c.defSpl});save();buildControls();render();return;}
+ if(b.dataset.remove){const id=b.dataset.remove;S.rockets=S.rockets.filter(r=>r.id!==id);S.cons.forEach(c=>delete c.alloc[id]);save();buildControls();render();return;}
+ if(b.id==='reset'){S=clone(DEF);try{localStorage.removeItem(LS_KEY);}catch(e){}buildControls();render();return;}
+ const g=b.closest('.seg');if(g){S[g.dataset.k]=b.dataset.v;buildSegs();save();render();}});
+
+// ---------- charts ----------
+Chart.defaults.color='#9aa1ae';Chart.defaults.borderColor='#232833';Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
+const COL=['#4c8dff','#f5b83d','#35c4d6','#8b8f99','#c084fc'];
+const labels=Array.from({length:CQ},(_,t)=>qLabel(t));
+const vlines={id:'vlines',afterDatasetsDraw(ch,a,opts){const ls=(ch.options.plugins.vlines||{}).lines||[];const {ctx,chartArea:ca,scales:{x}}=ch;ctx.save();ls.forEach(l=>{const px=x.getPixelForValue(l.at);ctx.strokeStyle='#8b8f99';ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,ca.top);ctx.lineTo(px,ca.bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#c9ced8';ctx.font='11px '+Chart.defaults.font.family;const w=ctx.measureText(l.label).width;const tx=Math.min(px+4,ca.right-w-2);ctx.fillText(l.label,tx,ca.top+12+(l.row||0)*14);});ctx.restore();}};
+Chart.register(vlines);
+const baseOpts=(fmt)=>({responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+ plugins:{legend:{position:'top',align:'start',labels:{boxWidth:12,boxHeight:12,usePointStyle:false}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
+ scales:{x:{ticks:{autoSkip:true,maxTicksLimit:window.innerWidth<640?4:6,maxRotation:0},grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>fmt(v)},grid:{color:'#1d222c'}}}});
+const lds=(label,data,col,fill)=>({label,data,borderColor:col,backgroundColor:col+(fill?'22':'cc'),fill:!!fill,pointRadius:0,borderWidth:2,tension:.15});
+const cBurn=new Chart(document.getElementById('cBurn'),{type:'line',data:{labels,datasets:[]},options:baseOpts(r0)});
+const cDep=new Chart(document.getElementById('cDep'),{type:'line',data:{labels,datasets:[]},options:baseOpts(r0)});
+const yo=baseOpts(r0);yo.scales.x.stacked=true;yo.scales.y.stacked=true;yo.scales.x.ticks.maxTicksLimit=10;
+const cYear=new Chart(document.getElementById('cYear'),{type:'bar',data:{labels:YEARS.map(String),datasets:[]},options:yo});
+const rvmOpts=()=>{const o=baseOpts(r0);o.scales.x.ticks.maxTicksLimit=10;o.scales.x.stacked=true;o.scales.y.stacked=true;o.plugins.legend.labels.sort=(x,y)=>x.datasetIndex-y.datasetIndex;o.scales.y.title={display:true,text:'Launches per year'};return o;};
+const mkRvm=el=>new Chart(el,{type:'bar',data:{labels:YEARS.map(String),datasets:[]},options:rvmOpts()});
+const cRvmAll=mkRvm(document.getElementById('cRvmAll'));
+let rvmKey='',rvm={};
+function ensureRvm(){const key=S.rockets.map(r=>r.id).join(',');if(key===rvmKey)return;rvmKey=key;Object.values(rvm).forEach(c=>c.destroy());rvm={};
+ document.getElementById('rvmGrid').innerHTML=S.rockets.map(r=>`<div class="card" id="rvmCard-${r.id}"><h3 id="rvmName-${r.id}"></h3><div class="chartbox"><canvas id="cRvm-${r.id}" aria-label="Missions on contract vs projected launches"></canvas></div><div class="tbl"><table class="t sd" id="sd-${r.id}"></table></div><p class="src" id="rvmText-${r.id}" style="margin-top:8px;color:var(--muted)"></p></div>`).join('');
+ S.rockets.forEach(r=>rvm[r.id]=mkRvm(document.getElementById('cRvm-'+r.id)));}
+const fx=v=>{const r=Math.round(v);return r===0?'0':(r>0?'+':'−')+Math.abs(r).toLocaleString('en-US');};
+function sdTable(id,dem,cap,bal){const c=v=>v>0?'var(--ok)':v<0?'var(--bad)':'var(--muted)';
+ document.getElementById(id).innerHTML='<thead><tr><th></th>'+YEARS.map(y=>`<th style="text-align:right">${y===2026?'2026*':y}</th>`).join('')+'</tr></thead><tbody>'+
+ `<tr><td>Missions due</td>${dem.map(v=>`<td class="n">${r0(v)}</td>`).join('')}</tr>`+
+ `<tr><td>Projected launches</td>${cap.map(v=>`<td class="n">${r0(v)}</td>`).join('')}</tr>`+
+ `<tr><td><b>Surplus / deficit</b></td>${bal.sd.map(v=>`<td class="n" style="color:${c(v)};font-weight:600">${fx(v)}</td>`).join('')}</tr>`+
+ `<tr><td>Carried backlog</td>${bal.bl.map(v=>`<td class="n" style="color:${v>0?'var(--warn)':'var(--muted)'}">${r0(v)}</td>`).join('')}</tr></tbody>`;}
+const rvmLine=(label,data,sd)=>({type:'line',label,data,borderColor:'#e7e9ee',backgroundColor:'#e7e9ee',pointRadius:5,pointHoverRadius:7,borderWidth:2.5,tension:0,order:0,stack:'line',
+ pointBackgroundColor:sd.map(v=>v>0?'#3ccf7a':v<0?'#ef5b5b':'#9aa1ae'),pointBorderColor:'#0b0d12',pointBorderWidth:1.5});
+const demBar=(label,data,col)=>({label,data,backgroundColor:col,borderWidth:0,stack:'d',order:1});
+window.__charts={cBurn,cDep,cYear,cRvmAll,get rvm(){return rvm;}};
+const MAN_A6=[["Amazon Leo LE-04","Ariane 64 Block 2","NET 23 Nov 2026"],["Metop-SG B1","Ariane 62","2026"],["Galileo L15","Ariane 62","Q1 2027"],["PLATO","Ariane 62 Block 2","Q1 2027"],["Galileo L16","Ariane 62","Q1 2027"],["Optus-11","Ariane 64","2027"],["IS-41 & IS-44","Ariane 64","2027"],["Hellas Sat 5","Ariane 64","2027"],["NEXUS-1","Ariane 6","2027"],["OneWeb","Ariane 64","2027"],["Comet Interceptor","Ariane 64","Aug 2028"],["Nyx ALADDIN","Ariane 64","Nov 2028"],["IS-45","Ariane 64","2028"],["Koreasat 9","Ariane 64","2028"],["OneWeb","Ariane 64","2028"],["GO-1","Ariane 64","2029"],["Galileo L17","Ariane 6","2029"],["Galileo L18","Ariane 6","2029"],["COMSATBw 1B","Ariane 6","2029"],["COMSATBw 2B","Ariane 6","2029"],["GovSat-2","Ariane 64","2029"],["Amazon Leo LE-05 to LE-24 (20 launches)","Ariane 64 Block 2","Listed 2029 (placeholder)"],["Argonaut Mission 1","Ariane 64","2030"],["ARIEL","Ariane 62","2031"],["EnVision","Ariane 64","2031"],["Metop-SG A2","Ariane 62","H1 2032"],["Metop-SG B2","Ariane 62","Q1 2033"],["MTG-I3","Ariane 64","Q1 2033"],["5 further entries (second page did not load)","Ariane 6","Q1 2033 or later (modeled 2034)"]];
+const MAN_NG=[["Amazon Leo LN-01 (48 sats)","New Glenn","2026 (TBD)"],["BlueBird Block 2 (AST SpaceMobile)","New Glenn","2026 (TBD)"],["Blue Ring-1","New Glenn","2026 (TBD)"],["Blue Moon Pathfinder","New Glenn","Q1 2027"],["Blue Origin HLS LEO Demo","New Glenn","Q2 2027"],["Blue Moon Pathfinder Mission 2 & VIPER","New Glenn","2027"],["Mars Telecommunications Orbiter","New Glenn","2028"],["Amazon Leo LN-02 to LN-24 (23 launches)","New Glenn","Listed 2029 (placeholder)"]];
+const SRC=[
+ ["Rocket split rule","Satellites per rocket = ROUND(total × share ÷ sum of shares); launches = ROUNDUP(satellites ÷ sats per launch)","est",""],
+ ["Added rockets","Up to 3; rates, share and sats per launch are yours to set (defaults 0)","est",""],
+ ["Ariane 6 scheduled manifest","52 launches (21 Amazon, 31 other)","rl","https://rocketlaunch.org/launch-schedule/arianegroup/ariane-6"],
+ ["New Glenn scheduled manifest","30 launches (24 Amazon, 6 other)","rl","https://rocketlaunch.org/launch-schedule/blue-origin/new-glenn"],
+ ["Ariane 64 Block 2 (Amazon) listings","LE-04 to LE-24","rl","https://rocketlaunch.org/launch-schedule/arianegroup/ariane-64-block-2"],
+ ["Ariane 6 flown to date","9 (4 in 2026: 3 Amazon, MTG-I2)","src","https://en.wikipedia.org/wiki/Ariane_6"],
+ ["Ariane 6 remaining 2026","2 (6 total in 2026, down from 7–8)","src","https://europeanspaceflight.com/arianespace-targets-23-nov-ariane-6-return-following-reported-turbopump-fix/"],
+ ["Ariane 6 cadence 2027+","9 then 10/yr","src","https://www.ariane.group/en/news/sommet-international-sur-lespace-arianegroup-et-ses-filiales-mobilisees-pour-une-europe-spatiale-souveraine-et-competitive/"],
+ ["Amazon Leo broadband split","1,908 sats still to launch on these rockets: 39.6% Ariane 6 (21 × 36), 60.4% New Glenn (24 × 48)","src","https://www.arianespace.com/news/ariane-6-builds-on-commercial-success-at-the-international-space-summit-with-its-largest-order-intake-since-entering-service/"],
+ ["New Glenn flown to date","3 (NG-3 failed; pad explosion 28 May 2026)","src","https://en.wikipedia.org/wiki/New_Glenn"],
+ ["New Glenn return to flight","NET 28 Dec 2026","src","https://flspaceflight.com/news/starship-new-glenn-florida-december-2026-launch-targets"],
+ ["New Glenn cadence baseline","User baseline: 1, 8, 16 for 2026–2028, then capped at 24/yr from 2029","est",""],
+ ["New Glenn cadence goals (not used in baseline)","50 / 120 per year by 2030 / 2035 (company goals)","src","https://www.advanced-television.com/2026/06/23/new-glenn-expects-50-launches-per-year-by-2030/"],
+ ["New Glenn cadence 2027–2028","8, 16 (estimate)","est",""],
+ ["New Glenn license cap","12/yr now, 50/yr requested","src","https://www.faa.gov/space/stakeholderengagement/blue-origin-new-glenn"],
+ ["Amazon on New Glenn","24 launches, 48 sats each initially","src","https://www.geekwire.com/2026/blue-origin-new-glenn-rocket-amazon-leo-satellites/"],
+ ["Amazon Leo size and FCC terms","3,232; 50% milestone waived; all by 30 Jul 2029","src","https://arstechnica.com/space/2026/06/fcc-lifts-looming-deadline-for-amazon-leo-satellite-broadband-constellation/"],
+ ["Amazon Leo launched so far","398 (as of last Atlas V, 2 Jul 2026)","src","https://keeptrack.space/deep-dive/amazon-leo-progress-2026"],
+ ["Amazon Leo D2D","5,105 sats, deployment from 2028","src","https://www.aboutamazon.com/news/amazon-leo/amazon-leo-direct-to-device-satellite-service-explained"],
+ ["D2D sats/launch and New Glenn share","40 per launch, 100% (no launch contract announced)","est",""],
+ ["TeraWave","5,408 sats (5,280 LEO + 128 MEO), from Q4 2027","src","https://www.blueorigin.com/news/blue-origin-introduces-terawave-space-based-network-for-global-connectivity"],
+ ["TeraWave sats/launch and New Glenn share","40 per launch, 100%","est",""],
+ ["IRIS² size and timing","348 sats (330 LEO + 18 MEO), first launches 2029","src","https://www.euspa.europa.eu/newsroom-events/news/commission-accelerates-iris2-deployment-enhanced-security-and-expanded"],
+ ["IRIS² on Ariane 6","13 launches in 2029–2030 (also quoted 10–15); no contract yet","src","https://www.thespacereview.com/article/5018/1"],
+ ["Ariane TBD missions","5 unlisted entries modeled in 2034","est",""],
+ ["Missions due per year: dated entries","rocketlaunch.org NET year (5 undated Ariane entries in 2034)","rl","https://rocketlaunch.org/launch-schedule"],
+ ["Missions due per year (all constellations)","Spread evenly from the first-launch quarter to the due-by year, in whole launches (cumulative rounding)","est",""],
+ ["Amazon Leo broadband due-by","2029 (FCC: all 3,232 by 30 Jul 2029)","src","https://arstechnica.com/space/2026/06/fcc-lifts-looming-deadline-for-amazon-leo-satellite-broadband-constellation/"],
+ ["IRIS² sats per launch","27 (348 sats ÷ 13 planned launches, rounded up)","src","https://www.thespacereview.com/article/5018/1"],
+ ["TeraWave due-by","2031 (no completion date published; third-party tracker expects 50% by 2029)","est","https://technooptimist.io/spaceflight/terawave"],
+ ["Amazon Leo D2D due-by","2033 (FCC application pending; no milestone date set yet)","est","https://www.lightreading.com/satellite/amazon-leo-s-d2d-plan-set-to-run-the-regulatory-gauntlet"],
+ ["Extra New Glenn missions","15 (NRO, NSSL Lane 2 ×7, Blue Moon, Eutelsat, Telesat), years 2027–2033","est","https://en.wikipedia.org/wiki/New_Glenn"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('srcTbl').innerHTML='<thead><tr><th>Input</th><th>Default</th><th>Basis</th><th>Source</th></tr></thead><tbody>'+SRC.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="tag ${r[2]==='rl'?'rl':r[2]==='est'?'est':''}">${r[2]==='rl'?'rocketlaunch.org':r[2]==='est'?'estimate':'other source'}</span></td><td class="src">${r[3]?`<a href="${r[3]}" target="_blank" rel="noopener">${esc(r[3].replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a>`:'—'}</td></tr>`).join('')+'</tbody>';
+
+
+function pill(doneT,dl){if(doneT===-1)return'<span class="pill n">Off</span>';if(dl===null)return'<span class="pill n">No deadline</span>';return doneT<=dl?'<span class="pill ok">Meets target</span>':'<span class="pill warn">Misses target</span>';}
+const beyond=x=>x.sim.clear>=CQ?` — ${r0(x.leftEnd)} launches still left after 2035; clears ${x.sim.clear>=999?'after 2046':qLabel(x.sim.clear)}, beyond the chart`:'';
+function render(){
+ const m=model();window.__model=m;
+ // controls feedback: launches per rocket and share totals
+ S.cons.forEach(c=>{m.R.forEach(x=>{const el=document.getElementById(`L-${c.id}-${x.r.id}`);if(el)el.textContent=r0(x.L[c.id]);});
+  const tot=shareTot(c),el=document.getElementById('shTot-'+c.id);if(!el)return;const ok=Math.abs(tot-100)<1e-6;
+  el.innerHTML=!c.on?'Off: not included.':tot<=0?'<span style="color:var(--bad)">Shares total 0% — assign at least one rocket.</span>':ok?`Shares total 100% ✓ · ${r0(m.C[c.id].L)} launches, ${r0(m.C[c.id].satsTot)} satellites`:`<span style="color:var(--bad)">Shares total ${r1(tot)}% — must be 100%. Until fixed, shares are scaled to 100% for the calculation.</span>`;
+  el.closest('.card').classList.toggle('bad',c.on&&!ok);});
+ const A=m.R[0],N=m.R[1],amzJul=m.amz[T_JUL2029];
+ const met=x=>[fmtDone(x.sim.clear),`${esc(x.r.name)} manifest cleared`,`${r0(x.sim.start)} launches in backlog`+(x.sim.clear>=CQ?` · ${r0(x.leftEnd)} still left after 2035`:''),x.sim.clear>=CQ?'warn':''];
+ const mt=[met(A),met(N),[r0(amzJul),'Amazon Leo sats by Q3 2029',`All rockets in this model + 398 already up; FCC needs 3,232`,amzJul>=3232?'ok':'warn'],
+  [fmtDone(m.C.iris.done),'IRIS² launches complete','EU target: constellation complete 2030',(m.C.iris.done>=0&&m.C.iris.done<=16)?'ok':'warn']];
+ document.getElementById('metrics').innerHTML=mt.map(x=>`<div class="card metric ${x[3]}"><div class="v">${x[0]}</div><div class="l">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+ document.getElementById('callout').textContent='At these settings '+S.cons.map(c=>`${c.name} finishes in ${fmtDone(m.C[c.id].done)}`).join('; ')+'. '+m.R.map(x=>`${x.r.name} clears its manifest in ${fmtDone(x.sim.clear)}`).join('; ')+'.';
+ const sl=a=>a.slice(0,CQ);
+ // burn-down
+ let sets;
+ if(S.view==='rocket')sets=[lds('Combined',sl(m.R[0].sim.rem.map((_,t)=>m.R.reduce((a,x)=>a+x.sim.rem[t],0))),'#4c8dff',true),...m.R.map((x,i)=>lds(x.r.name,sl(x.sim.rem),RCOL[i%RCOL.length]))];
+ else{const x=m.R.find(x=>x.r.id===S.view);sets=[lds('Other backlog',sl(x.sim.otherRem),CCOL.other,true),...S.cons.filter(c=>x.L[c.id]>0).map(c=>lds(c.name,sl(x.sim.byProg[c.id]),CCOL[c.id]))];}
+ cBurn.data.datasets=sets;cBurn.update();
+ const tot=m.R.reduce((a,x)=>a+x.leftEnd,0);
+ document.getElementById('burnNote').textContent=tot>0?'Not finished by end-2035: '+m.R.filter(x=>x.sim.clear>=CQ).map(x=>`${x.r.name} has ${r0(x.leftEnd)} launches still left after 2035 and clears in ${x.sim.clear>=999?'after 2046':qLabel(x.sim.clear)}, beyond the chart`).join('; ')+'. Years after 2035 repeat the 2035 rate.':'Every manifest clears by end-2035.';
+ // deployment
+ const pct=S.deployView==='pct',pc=(v,t)=>t>0?Math.min(100,v/t*100):0,f=pct?(v=>Math.round(v)+'%'):r0;
+ cDep.options.plugins.tooltip.callbacks.label=c=>`${c.dataset.label}: ${f(c.parsed.y)}`;cDep.options.scales.y.ticks.callback=v=>f(v);cDep.options.scales.y.max=pct?100:undefined;
+ cDep.data.datasets=[lds('Amazon Leo broadband (3,232)',sl(m.amz.map(v=>pct?pc(v,AMZ_TOTAL):v)),CCOL.amz,true),
+  ...S.cons.filter(c=>c.id!=='amz').map(c=>lds(c.name,sl(m.C[c.id].sats.map(v=>pct?pc(v,n(c.sats,0)):v)),CCOL[c.id])),
+  Object.assign(lds(pct?'FCC requirement (100%)':'FCC requirement (3,232)',labels.map((_,t)=>t>=T_JUL2029?(pct?100:3232):null),'#ef7b9b'),{borderDash:[5,4],borderWidth:1.5,spanGaps:false})];
+ cDep.options.plugins.vlines={lines:[{at:T_MAR2028,label:'Mar 2028: priority restored (or at 50%)'},{at:T_JUL2029,label:'30 Jul 2029: all 3,232 due',row:1}]};cDep.update();
+ document.getElementById('depText').textContent=`Amazon reaches 50% (1,616) in ${m.amzHalf>=0?qLabel(m.amzHalf):'no quarter before 2047'} and ${m.amzFull>=0?'all 3,232 in '+qLabel(m.amzFull):'never reaches 3,232 on these rockets, topping out at '+r0(m.amz[NQ-1])}. The ${r0(Math.max(0,3232-amzJul))} satellites still missing at the July 2029 deadline would have to fly on rockets not in this model (Vulcan, Falcon 9), unless you add them above.`
+  +S.cons.filter(c=>c.id!=='amz'&&c.on&&m.C[c.id].done>=CQ).map(c=>` ${c.name}: ${r0(Math.max(0,m.C[c.id].satsTot-m.C[c.id].sats[CQ-1]))} satellites still to launch after 2035 (done ${fmtDone(m.C[c.id].done)}).`).join('');
+ // launches per year
+ const py=(x,id)=>YEARS.map(y=>((x.sim.perYear[id]||{})[y])||0);
+ cYear.data.datasets=[...S.cons.map(c=>({label:c.name,data:YEARS.map((_,i)=>m.R.reduce((a,x)=>a+py(x,c.id)[i],0)),backgroundColor:CCOL[c.id]})),
+  {label:'Other backlog',data:YEARS.map((_,i)=>m.R.reduce((a,x)=>a+py(x,'other')[i],0)),backgroundColor:CCOL.other}];cYear.update();
+ // missions on contract vs projected
+ ensureRvm();
+ const worst=b=>{const i=b.sd.indexOf(Math.min(...b.sd));return b.sd[i]<0?`${YEARS[i]} (${fx(b.sd[i])})`:'none';};
+ const defYrs=b=>YEARS.filter((_,i)=>b.sd[i]<0).join(', ')||'none';
+ const sumT=b=>`deficit years: ${defYrs(b)}; biggest deficit ${worst(b)}; peak carried backlog ${r0(Math.max(...b.bl))}`;
+ m.R.forEach(x=>{const ch=rvm[x.r.id];document.getElementById('rvmName-'+x.r.id).textContent=x.r.name;
+  ch.data.datasets=[demBar('Other customers (NET year)',x.dem.other,CCOL.other),...S.cons.filter(c=>x.dem[c.id].some(v=>v>0)).map(c=>demBar(c.name,x.dem[c.id],CCOL[c.id])),rvmLine('Projected launches',x.cad,x.bal.sd)];ch.update();
+  sdTable('sd-'+x.r.id,x.dem.total,x.cad,x.bal);
+  const bl=x.bal.bl[YEARS.length-1];
+  document.getElementById('rvmText-'+x.r.id).textContent=`${x.r.name} ${sumT(x.bal)}. Due 2026–2035: ${r0(x.dem.total.reduce((a,b)=>a+b,0))} missions vs ${r0(x.cad.reduce((a,b)=>a+b,0))} projected launches.`+(bl>0?` ${r0(bl)} missions are still overdue at end-2035.`:'')+beyond(x);});
+ const capT=YEARS.map((_,i)=>m.R.reduce((a,x)=>a+x.cad[i],0)),demT=YEARS.map((_,i)=>m.R.reduce((a,x)=>a+x.dem.total[i],0)),bT=balance(demT,capT);
+ cRvmAll.data.datasets=[...m.R.map((x,i)=>demBar(`${x.r.name} missions due`,x.dem.total,RCOL[i%RCOL.length])),rvmLine('Projected launches (all rockets)',capT,bT.sd)];cRvmAll.update();
+ sdTable('sdAll',demT,capT,bT);
+ document.getElementById('rvmAllText').textContent=`All rockets ${sumT(bT)}. 2026* counts only Nov–Dec 2026.`+(tot>0?` ${r0(tot)} launches are still left after 2035 across all rockets.`:'');
+ window.__sd={R:m.R.map(x=>({id:x.r.id,name:x.r.name,due:x.dem.total,cap:x.cad,sd:x.bal.sd,bl:x.bal.bl,parts:x.dem,L:x.L,clear:x.sim.clear,leftEnd:x.leftEnd})),T:{due:demT,cap:capT,sd:bT.sd,bl:bT.bl}};
+ // summary
+ const TGT={amz:[T_JUL2029,'FCC: full Gen-1 by 30 Jul 2029'],iris:[16,'Constellation complete 2030'],tw:[null,'Deployment begins Q4 2027'],d2d:[null,'Deployment begins 2028']};
+ const rows=S.cons.map(c=>{const C=m.C[c.id];return[c.name,m.R.filter(x=>x.L[c.id]>0).map(x=>`${x.r.name}: ${x.L[c.id]}`).join(' · ')||'—',r0(C.L),r0(C.satsTot),c.on?qLabel(+c.start):'—',fmtDone(C.done),C.leftEnd>0?r0(C.leftEnd):'0',TGT[c.id][1],pill(C.done,TGT[c.id][0])];})
+  .concat(m.R.map(x=>{const o=x.sim.otherRem.findIndex(v=>v<1e-6);const has=x.sim.otherRem[0]>0||Object.keys(x.oth).length>0;return['Other backlog',x.r.name,r0(Object.values(x.oth).reduce((a,b)=>a+b,0)),'','',has?fmtDone(o):'Off',has?r0(x.sim.otherRem[CQ-1]):'0','Per-mission NET dates',pill(has?o:-1,null)];}))
+  .concat(m.R.map(x=>['Whole manifest',x.r.name,r0(x.sim.start),'','',fmtDone(x.sim.clear),r0(x.leftEnd),'',x.sim.clear>=CQ?'<span class="pill warn">Beyond 2035</span>':'<span class="pill ok">By 2035</span>']));
+ document.getElementById('sumTbl').innerHTML='<thead><tr><th>Program</th><th>Rocket(s)</th><th>Launches</th><th>Satellites</th><th>Starts</th><th>Done</th><th>Left after 2035</th><th>Target</th><th>Status</th></tr></thead><tbody>'+rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>=2&&i<=3||i===6?'n':''}">${i===8?c:esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+ const man=S.manView==='a6'?MAN_A6:MAN_NG;
+ document.getElementById('manTbl').innerHTML='<thead><tr><th>Mission</th><th>Vehicle</th><th>NET</th></tr></thead><tbody>'+man.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')+'</tbody>';
+ document.getElementById('manNote').textContent=S.manView==='a6'?'Ariane 6 totals: 21 Amazon Leo launches (LE-04 to LE-24) plus 31 other missions. The site lists LE-05 onward at a 2029 placeholder date; its Ariane 64 note says 35–40 satellites per launch.':'New Glenn totals: 24 Amazon Leo launches (LN-01 to LN-24) plus 6 other missions. LN-13 to LN-17 sit on the second page and were inferred from the numbering. NSSL, NRO, later Blue Moon, Eutelsat and Telesat missions are not on the site; the toggle adds them from Wikipedia.';
+}
+buildControls();render();
+})();
+
+</script>
+</body>
+</html>

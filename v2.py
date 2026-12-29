@@ -31,13 +31,20 @@ def page(title, body, depth, desc=""):
 <link rel="preload" href="{pre}assets/fonts/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/v2.css">
+<link rel="stylesheet" href="{pre}assets/briefings.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container nav-inner">
     <a class="brand" href="{pre}index.html">Intel Bob <span>Research Archive</span></a>
-    <a class="nav-link" href="{pre}../index.html">Classic view</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a class="nav-link" href="{pre}index.html">Research</a>
+      <a class="nav-link" href="{pre}briefings/index.html">Daily Briefings</a>
+      <a class="nav-link" href="{pre}jobs/index.html">Satellite Jobs</a>
+      <a class="nav-link" href="{pre}../launch-manifest/index.html">Launch Manifest</a>
+      <a class="nav-link" href="{pre}../index.html">Classic view</a>
+    </nav>
   </div>
 </header>
 {body}
@@ -108,7 +115,7 @@ def detail(p, body, toc, links, downloads, depth=2, related=()):
 def fmt_date(iso):
     return datetime.fromisoformat(iso).strftime("%b %-d, %Y")
 
-def index(manifest, cards):
+def index(manifest, cards, feeds_html=""):
     rows = []
     for c in sorted(cards, key=lambda c: c["date"], reverse=True):
         search = " ".join([c.get("disclaimer", ""), c["title"], c["summary"], " ".join(c["tags"]), " ".join(c.get("stats", []))]).lower()
@@ -136,6 +143,7 @@ def index(manifest, cards):
       <input id="q" class="input" type="search" placeholder="Search reports" autocomplete="off">
       <span id="count" class="count-line" aria-live="polite"></span>
     </div>
+    {feeds_html}
   </section>
   <ol class="banners" id="banners">{''.join(rows)}
   </ol>

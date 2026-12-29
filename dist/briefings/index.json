@@ -1,5 +1,83 @@
 [
  {
+  "day": "2026-12-29",
+  "title": "Space & Defense Daily — Tuesday, Dec 29, 2026",
+  "summary": "US jets strike Havana military sites and the UN Security Council meets today; NATO sends AWACS to the Nordics after Finland downs a Russian Kh-101; China closes 2026 with a record 99 launches.",
+  "url": "briefings/2026-12-29/"
+ },
+ {
+  "day": "2026-12-28",
+  "title": "Space & Defense Daily — Monday, Dec 28, 2026",
+  "summary": "The US carries out a 'precision strike' on Cuban military sites in Havana; NATO will send AWACS surveillance aircraft to the Nordics in January after Finland shot down a Russian cruise missile; and China closes in on 100 launches in a record year as Russia orbits a likely missile early-warning satellite.",
+  "url": "briefings/2026-12-28/"
+ },
+ {
+  "day": "2026-12-25",
+  "title": "Space & Defense Daily — Friday, Dec 25, 2026",
+  "summary": "Finland confirms the downed object over its territory was a Russian Kh-101 cruise missile; the Pentagon unveils its 2026 AI-focused Cyber Strategy as Shield AI reveals its Hivemind software flew a USAF drone wingman's first live-target missile shot; and Germany orders sovereign missile early-warning satellites from Airbus and OHB while China launches a second Yaogan-51 military satellite trio.",
+  "url": "briefings/2026-12-25/"
+ },
+ {
+  "day": "2026-12-24",
+  "title": "Space & Defense Daily — Thursday, Dec 24, 2026",
+  "summary": "Finland shoots down a suspected drone crossing its eastern border; NASA and CSA astronauts begin an urgent Christmas Eve ISS coolant-pump repair spacewalk after Rocket Lab's LOXSAT launch; and a 48-hour Russia–Ukraine Christmas truce takes effect as Reuters spotlights China's Shiyan-33 orbital missile test.",
+  "url": "briefings/2026-12-24/"
+ },
+ {
+  "day": "2026-12-23",
+  "title": "Space & Defense Daily — Wednesday, Dec 23, 2026",
+  "summary": "SpaceX pulls off the world's first full orbital rocket recovery on Starship Flight 16; EU unlocks €61.2M in joint procurement grants backing €11.2B+ in arms buys and finishes its $30.3B 2026 Ukraine loan; US Space Force floats a multi-billion-dollar data fabric as Ariane 6's January slip delays Vega-C.",
+  "url": "briefings/2026-12-23/"
+ },
+ {
+  "day": "2026-12-22",
+  "title": "Space & Defense Daily — Tuesday, Dec 22, 2026",
+  "summary": "China's Shiyan-33 orbital missile test dubbed a 'Sputnik moment' as NASA seeks Space Force lunar protection; SpaceX eyes historic Starship double catch today; NATO sends counter-drone gear to Romania.",
+  "url": "briefings/2026-12-22/"
+ },
+ {
+  "day": "2026-12-21",
+  "title": "Space & Defense Daily — Monday, Dec 21, 2026",
+  "summary": "Senate blocks $1.15T FY2027 NDAA; confirms Lt. Gen. David Miller to lead US Space Command and passes NASA bill; EU awards first €61.2M EDIP joint procurement grants.",
+  "url": "briefings/2026-12-21/"
+ },
+ {
+  "day": "2026-12-18",
+  "title": "Space & Defense Daily — Friday, Dec 18, 2026",
+  "summary": "Rocket Lab closes its Iridium acquisition; Airbus wins Germany's GEO missile-warning satellite contract as Raytheon lands $1.9B for German Patriots and Denmark buys SAMP/T; EU unveils €1B 2027 EDF R&D plan, fast-tracks hypersonic defense, and redistributes €12.7B in SAFE loans.",
+  "url": "briefings/2026-12-18/"
+ },
+ {
+  "day": "2026-12-17",
+  "title": "Space & Defense Daily — Thursday, Dec 17, 2026",
+  "summary": "House rejects the $1.15T NDAA a third time, leaving it to the next Congress; Zelenskyy signs a defense-industrial pact with the EU; Germany clears €20.7B in year-end procurement, including space projects.",
+  "url": "briefings/2026-12-17/"
+ },
+ {
+  "day": "2026-12-16",
+  "title": "Space & Defense Daily — Wednesday, Dec 16, 2026",
+  "summary": "The NDAA collapses again in the House, 212-216, and may be dead this Congress; ESA ministers unanimously back €260M to start a European crew vehicle; Golden Dome gets zero in the stopgap as Hegseth lays out an $11.7B Drone Dominance expansion.",
+  "url": "briefings/2026-12-16/"
+ },
+ {
+  "day": "2026-12-15",
+  "title": "Space & Defense Daily — Tuesday, Dec 15, 2026",
+  "summary": "European leaders confronted Putin at Trump's G20 in Miami as Merz says US, European and Ukrainian envoys stand ready for structured peace talks; the House retries the NDAA today with separate rules for the defense bill and FISA; and NATO's procurement agency awards a €2.42B Patriot GEM-T interceptor contract for Germany, the Netherlands, Spain and Sweden.",
+  "url": "briefings/2026-12-15/"
+ },
+ {
+  "day": "2026-12-14",
+  "title": "Space & Defense Daily — Monday, Dec 14, 2026",
+  "summary": "Congress averted a shutdown with a CR through March 19 that leaves out the $5B sought for Golden Dome, while Trump threatens to veto the NDAA over Iran limits; Poland presses NATO allies to shoot down Russian missiles and drones over Ukraine as Russian strikes intensify; and EU defence commissioner Kubilius says Europe's air-defence industry produces too little, too slowly, and floats sending about €9B in unused SAFE loans to Ukraine.",
+  "url": "briefings/2026-12-14/"
+ },
+ {
+  "day": "2026-12-11",
+  "title": "Space & Defense Daily — Friday, Dec 11, 2026",
+  "summary": "Germany is negotiating to station long-range anti-ballistic radars in Poland and Romania; the Senate votes Friday on the House stopgap through March 19 while the NDAA slips to next week at the earliest and Golden Dome's director says the program sits outside the CR; and EU negotiators struck a deal on a \"military Schengen\" to fast-track troop and equipment movement across Europe.",
+  "url": "briefings/2026-12-11/"
+ },
+ {
   "day": "2026-12-10",
   "title": "Space & Defense Daily — Thursday, Dec 10, 2026",
   "summary": "Senate Democrats sank Thune's year-end megabill 45-50, shifting the Senate to the House stopgap through March 19 a day before Friday's shutdown deadline while the NDAA must now move on its own; Air Force Secretary Meink said the Space Force will test Golden Dome space-based interceptors on orbit in 2027 if Congress funds them, as MDA admitted Golden Dome is \"behind\"; and Putin used his year-end press conference for veiled nuclear threats and a Kaliningrad buildup, as Rutte asked NATO's top commander for eastern-flank options.",
