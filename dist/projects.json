@@ -116,7 +116,8 @@
       "related_files": [],
       "short_summary": "113 verified public PDF and document links with technical specifications for Telesat Lightspeed (41) and Eutelsat OneWeb (72).",
       "related_projects": [
-        "oneweb-ground-segment-echostar"
+        "oneweb-ground-segment-echostar",
+        "oneweb-orbital-planes-replenishment"
       ],
       "url": "projects/telesat-oneweb-pdf-spec-links/index.html",
       "downloads": [
@@ -131,6 +132,10 @@
         {
           "slug": "oneweb-ground-segment-echostar",
           "title": "Eutelsat OneWeb Ground Segment & EchoStar Connections"
+        },
+        {
+          "slug": "oneweb-orbital-planes-replenishment",
+          "title": "Eutelsat OneWeb Orbital Planes & Replenishment Strategy"
         }
       ],
       "date_label": "Oct 25, 2026",
@@ -397,7 +402,8 @@
       "related_files": [],
       "short_summary": "FY26 revenue of €1,235.9m with LEO at €297m, a 51.2% EBITDA margin and net debt of €1,464.6m (2.32x), plus OneWeb capex, IRIS² commitments and the outlook.",
       "related_projects": [
-        "oneweb-ground-segment-echostar"
+        "oneweb-ground-segment-echostar",
+        "oneweb-orbital-planes-replenishment"
       ],
       "url": "projects/eutelsat-financial-analysis/index.html",
       "downloads": [
@@ -412,6 +418,10 @@
         {
           "slug": "oneweb-ground-segment-echostar",
           "title": "Eutelsat OneWeb Ground Segment & EchoStar Connections"
+        },
+        {
+          "slug": "oneweb-orbital-planes-replenishment",
+          "title": "Eutelsat OneWeb Orbital Planes & Replenishment Strategy"
         }
       ],
       "date_label": "Oct 28, 2026",
@@ -1663,7 +1673,8 @@
         "gov-satcom-tenders-rfp-europe-asia",
         "civil-gov-satcom-tenders-rfp-sites",
         "launch-vehicle-success-rates-2026",
-        "oneweb-ground-segment-echostar"
+        "oneweb-ground-segment-echostar",
+        "oneweb-orbital-planes-replenishment"
       ],
       "short_summary": "How IRIS² costs roughly 2.6× the 2022 estimate with service five–six years later, and how SATCOMBw Stage 4’s award is slipping into 2027.",
       "url": "projects/iris2-satcombw4-cost-timeline-evolution/index.html",
@@ -1695,6 +1706,10 @@
         {
           "slug": "oneweb-ground-segment-echostar",
           "title": "Eutelsat OneWeb Ground Segment & EchoStar Connections"
+        },
+        {
+          "slug": "oneweb-orbital-planes-replenishment",
+          "title": "Eutelsat OneWeb Orbital Planes & Replenishment Strategy"
         }
       ],
       "date_label": "Nov 9, 2026",
@@ -1908,7 +1923,8 @@
       "related_projects": [
         "amazon-leo-pdf-spec-links",
         "iris2-satcombw4-cost-timeline-evolution",
-        "leo-satellite-comms-report"
+        "leo-satellite-comms-report",
+        "oneweb-orbital-planes-replenishment"
       ],
       "short_summary": "Orbital launch success rates and a 34-anomaly log through the 15 Nov 2026 Vulcan failure that lost Amazon Leo’s first dedicated mission, with last-20 records for 28 vehicles.",
       "url": "projects/launch-vehicle-success-rates-2026/index.html",
@@ -1932,6 +1948,10 @@
         {
           "slug": "leo-satellite-comms-report",
           "title": "LEO Satellite Communications: Provider Comparison, Specifications & Pricing"
+        },
+        {
+          "slug": "oneweb-orbital-planes-replenishment",
+          "title": "Eutelsat OneWeb Orbital Planes & Replenishment Strategy"
         }
       ],
       "date_label": "Nov 17, 2026",
@@ -2418,7 +2438,8 @@
         "telesat-oneweb-pdf-spec-links",
         "satcom-resellers-analysis",
         "leo-satellite-comms-report",
-        "iris2-satcombw4-cost-timeline-evolution"
+        "iris2-satcombw4-cost-timeline-evolution",
+        "oneweb-orbital-planes-replenishment"
       ],
       "short_summary": "Hughes (EchoStar) built OneWeb's gateway electronics and the core modem in every user terminal, and filed for Chapter 11 on Aug 2, 2026. The report maps all 44 planned gateways and their host partners, along with the core network, control and terminal providers.",
       "url": "projects/oneweb-ground-segment-echostar/index.html",
@@ -2462,11 +2483,93 @@
         {
           "slug": "iris2-satcombw4-cost-timeline-evolution",
           "title": "IRIS² and SATCOMBw Stage 4: How Cost and Schedule Have Evolved"
+        },
+        {
+          "slug": "oneweb-orbital-planes-replenishment",
+          "title": "Eutelsat OneWeb Orbital Planes & Replenishment Strategy"
         }
       ],
       "date_label": "Dec 31, 2026",
       "links_found": 93,
       "images": 1
+    },
+    {
+      "slug": "oneweb-orbital-planes-replenishment",
+      "title": "Eutelsat OneWeb Orbital Planes & Replenishment Strategy",
+      "date": "2027-01-01T22:56",
+      "tags": [
+        "LEO Satellite",
+        "Eutelsat OneWeb",
+        "IRIS²",
+        "Strategy"
+      ],
+      "summary": "OneWeb flies 12 near-polar planes at 87.9° and about 1,200 km, holding 646 satellites. 688 have been launched, including the first 32 Airbus replacement satellites on Dec 7, 2026. Eutelsat has ordered 669 upgraded Gen-1 continuity satellites from Airbus (100 in Dec 2024, 340 in Jan 2026 and 229 authorized in Sep 2026) to bridge to IRIS² in 2032. With seven-year depreciation and 60% of the fleet launched in 2019–2021, the report flags a 2027–2030 vulnerable window.",
+      "stats": [
+        "8 pages",
+        "36 references",
+        "12 orbital planes",
+        "646 satellites in planes",
+        "669 Airbus satellites"
+      ],
+      "doc": "OneWeb_Orbital_Planes_and_Replenishment.docx",
+      "related_files": [
+        "OneWeb_Orbital_Planes_and_Replenishment.pdf",
+        "OneWeb_Orbital_Planes_Replenishment.xlsx"
+      ],
+      "related_projects": [
+        "oneweb-ground-segment-echostar",
+        "eutelsat-financial-analysis",
+        "iris2-satcombw4-cost-timeline-evolution",
+        "telesat-oneweb-pdf-spec-links",
+        "launch-vehicle-success-rates-2026"
+      ],
+      "short_summary": "OneWeb's 646 satellites in 12 near-polar planes, the 669 Airbus continuity satellites ordered to bridge to IRIS², and the vulnerable 2027–2030 window as older satellites age.",
+      "url": "projects/oneweb-orbital-planes-replenishment/index.html",
+      "downloads": [
+        {
+          "name": "OneWeb_Orbital_Planes_and_Replenishment.docx",
+          "href": "files/OneWeb_Orbital_Planes_and_Replenishment.docx",
+          "size": "634.4 KB",
+          "ext": "DOCX"
+        },
+        {
+          "name": "OneWeb_Orbital_Planes_and_Replenishment.pdf",
+          "href": "files/OneWeb_Orbital_Planes_and_Replenishment.pdf",
+          "size": "906.2 KB",
+          "ext": "PDF"
+        },
+        {
+          "name": "OneWeb_Orbital_Planes_Replenishment.xlsx",
+          "href": "files/OneWeb_Orbital_Planes_Replenishment.xlsx",
+          "size": "26.6 KB",
+          "ext": "XLSX"
+        }
+      ],
+      "related_titles": [
+        {
+          "slug": "oneweb-ground-segment-echostar",
+          "title": "Eutelsat OneWeb Ground Segment & EchoStar Connections"
+        },
+        {
+          "slug": "eutelsat-financial-analysis",
+          "title": "Eutelsat Group: Detailed Financial Analysis"
+        },
+        {
+          "slug": "iris2-satcombw4-cost-timeline-evolution",
+          "title": "IRIS² and SATCOMBw Stage 4: How Cost and Schedule Have Evolved"
+        },
+        {
+          "slug": "telesat-oneweb-pdf-spec-links",
+          "title": "Telesat Lightspeed & Eutelsat OneWeb: Public PDF Specification Links"
+        },
+        {
+          "slug": "launch-vehicle-success-rates-2026",
+          "title": "Global Orbital Launch Vehicle Success Rates, 2025–2026"
+        }
+      ],
+      "date_label": "Jan 1, 2027",
+      "links_found": 36,
+      "images": 2
     }
   ]
 }
