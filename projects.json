@@ -23,7 +23,8 @@
       "short_summary": "Compares specifications and pricing for Starlink, Amazon Leo, Telesat Lightspeed, Eutelsat OneWeb and Viasat across consumer, enterprise and government segments.",
       "related_projects": [
         "launch-vehicle-success-rates-2026",
-        "starlink-government-premium-features"
+        "starlink-government-premium-features",
+        "oneweb-ground-segment-echostar"
       ]
     },
     {
@@ -66,7 +67,10 @@
       ],
       "doc": "Telesat_OneWeb_PDF_Spec_Links.docx",
       "related_files": [],
-      "short_summary": "113 verified public PDF and document links with technical specifications for Telesat Lightspeed (41) and Eutelsat OneWeb (72)."
+      "short_summary": "113 verified public PDF and document links with technical specifications for Telesat Lightspeed (41) and Eutelsat OneWeb (72).",
+      "related_projects": [
+        "oneweb-ground-segment-echostar"
+      ]
     },
     {
       "slug": "leo-satcom-civil-gov-business-plan",
@@ -216,7 +220,10 @@
       ],
       "doc": "Eutelsat_Financial_Analysis.docx",
       "related_files": [],
-      "short_summary": "FY26 revenue of €1,235.9m with LEO at €297m, a 51.2% EBITDA margin and net debt of €1,464.6m (2.32x), plus OneWeb capex, IRIS² commitments and the outlook."
+      "short_summary": "FY26 revenue of €1,235.9m with LEO at €297m, a 51.2% EBITDA margin and net debt of €1,464.6m (2.32x), plus OneWeb capex, IRIS² commitments and the outlook.",
+      "related_projects": [
+        "oneweb-ground-segment-echostar"
+      ]
     },
     {
       "slug": "ast-spacemobile-iris2-pdf-spec-links",
@@ -1254,7 +1261,9 @@
       ],
       "doc": "Satcom_Resellers_Analysis.docx",
       "related_files": [],
-      "related_projects": [],
+      "related_projects": [
+        "oneweb-ground-segment-echostar"
+      ],
       "short_summary": "Financials, sectors and capabilities of 13 top satcom resellers across Starlink, OneWeb, Viasat/Inmarsat and SES/Intelsat."
     },
     {
@@ -1305,7 +1314,8 @@
         "ast-spacemobile-iris2-pdf-spec-links",
         "gov-satcom-tenders-rfp-europe-asia",
         "civil-gov-satcom-tenders-rfp-sites",
-        "launch-vehicle-success-rates-2026"
+        "launch-vehicle-success-rates-2026",
+        "oneweb-ground-segment-echostar"
       ],
       "short_summary": "How IRIS² costs roughly 2.6× the 2022 estimate with service five–six years later, and how SATCOMBw Stage 4’s award is slipping into 2027."
     },
@@ -1607,6 +1617,36 @@
         "leo-satcom-civil-gov-business-plan"
       ],
       "short_summary": "Sizes Starlink’s non-military government market outside the US: Base TAM $1.80bn a year, SAM-now $0.92bn and SOM 2030 $0.38bn, with schools, health and emergency services making up 72%."
+    },
+    {
+      "slug": "oneweb-ground-segment-echostar",
+      "title": "Eutelsat OneWeb Ground Segment & EchoStar Connections",
+      "date": "2026-12-31T17:28",
+      "tags": [
+        "LEO Satellite",
+        "Eutelsat OneWeb",
+        "Market Analysis"
+      ],
+      "summary": "Hughes (EchoStar) built OneWeb's gateway electronics and the core modem in every user terminal, and filed for Chapter 11 on Aug 2, 2026; EchoStar deconsolidated it and values its remaining stake at $0. The report maps all 44 planned gateways and their host partners, the outside core network vendor, control (KSAT, CGI, Kratos) and terminal makers (Hughes, Intellian, Kymeta, Stellar Blu/Gilat, Gogo, Panasonic).",
+      "stats": [
+        "10 pages",
+        "93 references",
+        "44 planned gateways",
+        "Hughes Chapter 11"
+      ],
+      "doc": "oneweb_ground/archive-corrected/OneWeb_Ground_Segment_and_EchoStar.docx",
+      "related_files": [
+        "oneweb_ground/archive-corrected/OneWeb_Ground_Segment_and_EchoStar.pdf",
+        "OneWeb_Ground_Segment_Providers.xlsx"
+      ],
+      "related_projects": [
+        "eutelsat-financial-analysis",
+        "telesat-oneweb-pdf-spec-links",
+        "satcom-resellers-analysis",
+        "leo-satellite-comms-report",
+        "iris2-satcombw4-cost-timeline-evolution"
+      ],
+      "short_summary": "Hughes (EchoStar) built OneWeb's gateway electronics and the core modem in every user terminal, and filed for Chapter 11 on Aug 2, 2026. The report maps all 44 planned gateways and their host partners, along with the core network, control and terminal providers."
     }
   ]
 }

@@ -1,5 +1,92 @@
 [
  {
+  "day": "2027-01-01",
+  "title": "Satellite Jobs Tracker — Friday, Jan 1, 2027",
+  "summary": "8 new postings (8 at Amazon Leo), 9 closed, 1,371 open across 4 companies.",
+  "url": "jobs/2027-01-01/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 250,
+    "new": 0,
+    "closed": 1
+   },
+   "Amazon Leo": {
+    "open": 979,
+    "new": 8,
+    "closed": 8
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 103,
+    "new": 0,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 39,
+    "new": 0,
+    "closed": 0
+   }
+  },
+  "csv": "jobs/files/open_jobs_2027-01-01.csv"
+ },
+ {
+  "day": "2026-12-31",
+  "title": "Satellite Jobs Tracker — Thursday, Dec 31, 2026",
+  "summary": "9 new postings (9 at Amazon Leo), 12 closed, 1,372 open across 4 companies.",
+  "url": "jobs/2026-12-31/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 251,
+    "new": 0,
+    "closed": 1
+   },
+   "Amazon Leo": {
+    "open": 979,
+    "new": 9,
+    "closed": 11
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 103,
+    "new": 0,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 39,
+    "new": 0,
+    "closed": 0
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-31.csv"
+ },
+ {
+  "day": "2026-12-30",
+  "title": "Satellite Jobs Tracker — Wednesday, Dec 30, 2026",
+  "summary": "12 new postings (11 at Amazon Leo, 1 at AST SpaceMobile), 11 closed, 1,375 open across 4 companies.",
+  "url": "jobs/2026-12-30/",
+  "companies": {
+   "AST SpaceMobile": {
+    "open": 252,
+    "new": 1,
+    "closed": 3
+   },
+   "Amazon Leo": {
+    "open": 981,
+    "new": 11,
+    "closed": 7
+   },
+   "Eutelsat Group (incl. OneWeb)": {
+    "open": 103,
+    "new": 0,
+    "closed": 0
+   },
+   "Telesat": {
+    "open": 39,
+    "new": 0,
+    "closed": 1
+   }
+  },
+  "csv": "jobs/files/open_jobs_2026-12-30.csv"
+ },
+ {
   "day": "2026-12-29",
   "title": "Satellite Jobs Tracker — Tuesday, Dec 29, 2026",
   "summary": "7 new postings (4 at Amazon Leo, 1 at AST SpaceMobile, 1 at Eutelsat Group, 1 at Telesat), 12 closed, 1,374 open across 4 companies.",
